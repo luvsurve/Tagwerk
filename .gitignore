@@ -1,0 +1,4 @@
+# Personal planner data and local archives: keep these off GitHub
+tagwerk-data.json
+tagwerk-backup-*.json
+*.zip
