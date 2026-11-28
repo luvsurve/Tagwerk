@@ -1154,6 +1154,7 @@ const ACT={
   'goal-toggle':el=>{const g=goalsArr(el.dataset.ws)[+el.dataset.i];g.done=!g.done;save();render()},
   'open-review':el=>{UI.reviewWs=el.dataset.ws||reviewTarget();go('review')},
   'open-project':el=>{UI.project=el.dataset.id;go('project')},
+  'import-yes':()=>{closeDialog();if(pendingImport) applyImport(pendingImport);pendingImport=null},
   'install':()=>{if(!installEvt) return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render()})},
   'sync-now':()=>syncNow(true),
   'sync-off':()=>{syncCfg={};saveSyncCfg();try{localStorage.removeItem(SYNC_BASE)}catch(e){}sync.state='off';sync.msg='';render();toast('Sync is off on this device. Your data here is unchanged.')},
@@ -1755,9 +1756,14 @@ function entriesCSV(list,name){
   download(name,'﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv');
 }
 function exportCSV(){const ws=weekStart(UI.date),we=addDays(ws,6);entriesCSV(S.entries.filter(e=>e.date>=ws&&e.date<=we),`hours-week-${isoWeek(ws)}-${ws}.csv`)}
-$('#importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f) return;
-  try{const obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.tasks)||!Array.isArray(obj.entries)) throw new Error('bad');snapshot();S=migrate(obj);save();render();toast('Backup restored',true)}
-  catch(err){toast('That file is not a Tagwerk backup.')} e.target.value=''});
+const backupSummary=o=>{const n=(o.tasks||[]).length,m=(o.entries||[]).length;return {n,m,empty:!n&&!m&&!(o.blocks||[]).length&&!(o.projects||[]).length&&!Object.keys(o.days||{}).length}};
+let pendingImport=null;
+function applyImport(obj){snapshot();S=migrate(obj);save();render();const sm=backupSummary(obj);toast(`Restored ${plural(sm.n,'task')} and ${sm.m} time ${sm.m===1?'entry':'entries'}`,true)}
+$('#importFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;
+  let obj; try{obj=JSON.parse((await f.text()).replace(/^\ufeff/,''))}catch(err){toast(`${f.name} could not be read as a backup file.`);return}
+  if(!obj||!Array.isArray(obj.tasks)||!Array.isArray(obj.entries)){toast(`${f.name} is not a Tagwerk backup.`);return}
+  if(backupSummary(obj).empty){pendingImport=obj;confirmDialog('This backup is empty',`${esc(f.name)} has no tasks, time entries, plans or notes. Restoring it would replace what you have now with an empty planner. It was probably exported from a copy of Tagwerk that had no data yet. If you linked a backup file, restore that one instead (for example tagwerk-data.json).`,'import-yes','Restore anyway');return}
+  applyImport(obj)});
 
 const idb={
   open(){return new Promise((res,rej)=>{const r=indexedDB.open('tagwerk',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
