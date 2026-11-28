@@ -948,7 +948,7 @@ function renderSettings(){
         <button class="btn" data-act="export-json">${ic('download')}Export backup</button>
         <button class="btn" data-act="import-json">Restore from backup</button>
         <button class="btn danger ghost" data-act="wipe">Erase all data</button></div>
-      <p class="hint">${fileSupported?(fileHandle?`Backup file: <b>${esc(fileHandle.name)}</b>, ${fileState==='ok'?(lastFileSave?'last written at '+hhmm(lastFileSave):'connected'):fileState==='perm'?'needs permission after a restart':'could not be written'}.`:'No backup file linked yet.'):'Linking a file works in Chrome and Edge. In this browser, use Export backup.'}</p></section>
+      <p class="hint">${fileSupported?(fileHandle?`Backup file: <b>${esc(fileHandle.name)}</b>, ${fileState==='ok'?(lastFileSave?'last written at '+hhmm(lastFileSave):'connected'):fileState==='perm'?'needs permission after a restart':fileState==='guard'?'not updated, because this copy is empty and the file has data. Click "Load backup file" at the bottom left to bring that data in':'could not be written'}.`:'No backup file linked yet.'):'Linking a file works in Chrome and Edge. In this browser, use Export backup.'}</p></section>
     ${installHTML()}
     ${syncSettingsHTML()}
     <section><h2>Keyboard shortcuts</h2>
@@ -1154,6 +1154,9 @@ const ACT={
   'goal-toggle':el=>{const g=goalsArr(el.dataset.ws)[+el.dataset.i];g.done=!g.done;save();render()},
   'open-review':el=>{UI.reviewWs=el.dataset.ws||reviewTarget();go('review')},
   'open-project':el=>{UI.project=el.dataset.id;go('project')},
+  'link-load':()=>{closeDialog();const p=pendingLink;pendingLink=null;if(p) finishLink(p.h,p.obj)},
+  'link-replace':()=>{closeDialog();const p=pendingLink;pendingLink=null;if(p) finishLink(p.h,null)},
+  'file-load':async()=>{const o=fileHandle&&await readHandle(fileHandle);if(o&&!o.notTagwerk){fileState='ok';applyImport(o)}else toast('The backup file could not be read.')},
   'import-yes':()=>{closeDialog();if(pendingImport) applyImport(pendingImport);pendingImport=null},
   'install':()=>{if(!installEvt) return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render()})},
   'sync-now':()=>syncNow(true),
@@ -1773,12 +1776,39 @@ const idb={
 let fileHandle=null,fileState='none',lastFileSave=0,fileT;
 async function initFile(){try{fileHandle=await idb.get('fh');if(fileHandle){const p=await fileHandle.queryPermission({mode:'readwrite'});fileState=p==='granted'?'ok':'perm';if(fileState==='ok') writeFile()}}catch(e){fileHandle=null}updateSaveStatus();if(UI.view==='settings') render()}
 function scheduleFileSave(){if(!fileHandle||fileState!=='ok') return;clearTimeout(fileT);fileT=setTimeout(writeFile,1200)}
-async function writeFile(){try{const w=await fileHandle.createWritable();await w.write(JSON.stringify(S,null,1));await w.close();fileState='ok';lastFileSave=Date.now()}catch(e){fileState=fileState==='perm'?'perm':'error'}updateSaveStatus()}
-async function linkFile(){try{const h=await window.showSaveFilePicker({suggestedName:'tagwerk-data.json',types:[{description:'Tagwerk data',accept:{'application/json':['.json']}}]});fileHandle=h;fileState='ok';await idb.set('fh',h);await writeFile();render();toast(`Every change is now also saved to ${h.name}`)}catch(e){if(e.name!=='AbortError') toast('Could not link that file.')}}
+async function readHandle(h){
+  try{const t=(await (await h.getFile()).text()).replace(/^\ufeff/,'');if(!t.trim()) return null;const o=JSON.parse(t);return o&&Array.isArray(o.tasks)&&Array.isArray(o.entries)?o:{notTagwerk:true}}
+  catch(e){return null}
+}
+const fileSummary=o=>{const sm=backupSummary(o);return `${plural(sm.n,'task')} and ${sm.m} time ${sm.m===1?'entry':'entries'}`};
+async function writeFile(){try{
+  // A copy of Tagwerk with no data never overwrites a backup file that has data in it.
+  if(backupSummary(S).empty){const cur=await readHandle(fileHandle);if(cur&&!cur.notTagwerk&&!backupSummary(cur).empty){fileState='guard';updateSaveStatus();if(UI.view==='settings') render();return}}
+  const w=await fileHandle.createWritable();await w.write(JSON.stringify(S,null,1));await w.close();fileState='ok';lastFileSave=Date.now()}catch(e){fileState=fileState==='perm'?'perm':'error'}updateSaveStatus()}
+let pendingLink=null;
+async function linkFile(){
+  let h; try{h=await window.showSaveFilePicker({suggestedName:'tagwerk-data.json',types:[{description:'Tagwerk data',accept:{'application/json':['.json']}}]})}catch(e){if(e.name!=='AbortError') toast('Could not link that file.');return}
+  const cur=await readHandle(h);
+  if(cur&&cur.notTagwerk){pendingLink={h,obj:null};confirmDialog(`Replace ${esc(h.name)}?`,'That file is not a Tagwerk backup. Linking it would replace its contents with your planner data.','link-replace','Replace the file');return}
+  if(cur&&!backupSummary(cur).empty){
+    pendingLink={h,obj:cur};
+    const here=backupSummary(S);
+    openDialog(`<div class="dlg-form"><h2>${esc(h.name)} already has data</h2>
+      <p style="margin:0">The file holds ${fileSummary(cur)}. ${here.empty?'This copy of Tagwerk is empty.':`This copy holds ${fileSummary(S)}.`} What should happen?</p>
+      <div class="dlg-actions">${here.empty?'':'<button type="button" class="btn danger ghost" data-act="link-replace">Overwrite the file with this copy</button>'}<span class="grow"></span><button type="button" class="btn ghost" data-act="dlg-close">Cancel</button><button type="button" class="btn primary" data-act="link-load">Load the file into this copy</button></div></div>`);
+    return;
+  }
+  finishLink(h,null);
+}
+async function finishLink(h,load){
+  fileHandle=h; fileState='ok'; try{await idb.set('fh',h)}catch(e){}
+  if(load) applyImport(load); else await writeFile();
+  render(); toast(load?`Loaded ${fileSummary(load)} from ${h.name}. Changes are saved there from now on.`:`Every change is now also saved to ${h.name}`);
+}
 async function reconnectFile(){try{const p=await fileHandle.requestPermission({mode:'readwrite'});fileState=p==='granted'?'ok':'perm';if(fileState==='ok') await writeFile();render()}catch(e){toast('Permission was not granted.')}}
 function updateSaveStatus(){
   const el=$('#saveStatus'); if(!el) return;
-  el.innerHTML=`<span title="${storageOK?'Saved in this browser':'Browser storage failed'}"><span class="save-dot ${storageOK?'':'warn'}"></span>${storageOK?'Saved':'Not saved'}</span>${fileHandle?(fileState==='ok'?'<span title="Backup file is up to date">File backup on</span>':`<button data-act="reconnect-file" title="Allow writing to ${esc(fileHandle.name)}">Reconnect backup</button>`):''}${syncBadge()}`;
+  el.innerHTML=`<span title="${storageOK?'Saved in this browser':'Browser storage failed'}"><span class="save-dot ${storageOK?'':'warn'}"></span>${storageOK?'Saved':'Not saved'}</span>${fileHandle?(fileState==='ok'?'<span title="Backup file is up to date">File backup on</span>':fileState==='guard'?`<button data-act="file-load" title="${esc(fileHandle.name)} has data this copy doesn't">Load backup file</button>`:`<button data-act="reconnect-file" title="Allow writing to ${esc(fileHandle.name)}">Reconnect backup</button>`):''}${syncBadge()}`;
 }
 
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>applyTheme());
