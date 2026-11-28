@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tagwerk</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='11' fill='%23DE4430'/%3E%3Cpath d='M16 9c-1-3-4-4-7-3 2 1 3 2 4 3-3 0-5 1-6 3 3-1 6 0 8 0 2 0 5-1 8 0-1-2-3-3-6-3 1-1 2-2 4-3-3-1-6 0-5 3z' fill='%232C8A6C'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#17223A">
 <style>
 :root{
   --paper:#EDF1F5; --surface:#FFFFFF; --sunk:#E3E8EF; --ink:#17223A; --muted:#5A677D; --faint:#8C97AA; --line:#D6DDE6;
@@ -356,6 +358,62 @@ details.rv-done{margin-top:18px}
 details.rv-done summary{cursor:pointer;color:var(--muted);font-size:14px}
 @media (max-width:900px){.rv-grid{grid-template-columns:1fr}.step{grid-template-columns:30px minmax(0,1fr)}}
 
+/* ---------- 1.2: projects ---------- */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.proj{display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--surface);border:0;border-top:4px solid var(--c);border-radius:var(--r-md);padding:16px 18px 14px;cursor:pointer;font:inherit;color:inherit;min-width:0}
+.proj:hover{box-shadow:0 3px 14px rgb(10 20 40 / .09)}
+.proj-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.proj-top h2{font-size:18px;overflow-wrap:anywhere}
+.count{display:flex;align-items:baseline;gap:8px;min-height:44px}
+.count b{font-family:var(--f-display);font-size:42px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.count span{color:var(--muted);font-size:13.5px}
+.soon .count b,.over .count b{color:var(--tomato)}
+.proj .bar{height:8px}
+.proj-line{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.proj-line>span:first-child{white-space:nowrap}
+.proj-line b{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proj-foot{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+details.proj-done{margin-top:26px}
+details.proj-done summary{cursor:pointer;color:var(--muted);font-size:14px;margin-bottom:12px}
+.deadlines{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:-10px 0 22px;font-size:13.5px}
+.deadlines>span{font-family:var(--f-display);color:var(--muted);margin-right:4px}
+.dl{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--surface);border-radius:999px;padding:3px 12px 3px 9px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.dl .ic{width:14px;height:14px;color:var(--muted)}
+.dl small{color:var(--muted);font-size:12.5px}
+.dl i{font-style:normal;color:var(--muted)}
+.dl.soon i,.dl.over i,.dl.soon .ic,.dl.over .ic{color:var(--tomato);font-weight:600}
+.pj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.pj-head .count{min-height:0}
+.pj-head .count b{font-size:56px}
+.back{border:0;background:none;padding:0;color:var(--muted);cursor:pointer;font-size:13.5px;display:inline-flex;align-items:center;gap:2px;margin-bottom:8px}
+.back:hover{color:var(--ink)}
+.pj-meta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;color:var(--muted);font-size:14.5px;margin-top:6px}
+.pj-progress{display:flex;align-items:center;gap:14px;margin:0 0 26px;font-size:13.5px;color:var(--muted)}
+.pj-progress .bar{flex:1;max-width:420px;height:10px}
+.ms-list{list-style:none;margin:0;padding:0}
+.ms{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line)}
+.ms .when{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ms.soon .when,.ms.over .when{color:var(--tomato);font-weight:600}
+.ms.done .ms-t{color:var(--faint);text-decoration:line-through}
+.ms.done .when{color:var(--faint);font-weight:400}
+.ms-t{cursor:pointer;overflow-wrap:anywhere}
+.ms-add{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.ms-add input[name=title]{flex:1;min-width:150px}
+.pj-notes{width:100%;min-height:110px;margin-top:4px}
+.pj-tag{display:inline-flex;align-items:center;gap:3px;color:var(--muted)}
+.mini.msm{cursor:pointer;border-left-color:var(--tomato);font-weight:600;font-size:12.5px}
+.mini.msm .ic{width:13px;height:13px;color:var(--tomato);margin-top:2px}
+.mini.msm.done{font-weight:400;color:var(--faint);text-decoration:line-through}
+
+/* ---------- 1.3: install + sync ---------- */
+.settings a{color:var(--focus-ring)}
+.steps-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.sync-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+.danger-text{color:var(--tomato)}
+.rail-foot .sync-ok{color:var(--faint)}
+.rail-foot .sync-busy{color:var(--focus-ring)}
+@media (max-width:720px){.sync-form{grid-template-columns:1fr}}
+
 /* ---------- 1.1: printable timesheet ---------- */
 #printArea{display:none}
 @media print{
@@ -470,9 +528,11 @@ const ICON={
   edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
   download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   list:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/>',
-  sheet:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 19h4"/>'
+  sheet:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 19h4"/>',
+  projects:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+  flag:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>'
 };
-const VERSION='1.1';
+const VERSION='1.3';
 const ic=(n)=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 
 /* ---------- utilities ---------- */
@@ -512,7 +572,7 @@ const DEFAULT_CATS=[
 const PALETTE=['#4C6EF5','#1C9DB5','#9B5BD1','#C98A1E','#D0567A','#6B7A90','#2F9E44','#E8590C'];
 function fresh(){
   return {v:1,settings:structuredClone(DEF_SETTINGS),categories:structuredClone(DEFAULT_CATS),
-    tasks:[],recurring:[],blocks:[],entries:[],sessions:[],days:{},reviews:{},weekGoals:{},
+    tasks:[],recurring:[],blocks:[],entries:[],sessions:[],days:{},reviews:{},weekGoals:{},projects:[],
     habits:[{id:uid(),name:'Plan tomorrow',log:{}},{id:uid(),name:'Exercise',log:{}},{id:uid(),name:'Read 20 minutes',log:{}}],
     tracker:null,trDraft:{cat:'thesis',note:''},
     pomo:{mode:'focus',running:false,endsAt:0,remaining:null,cycle:0,taskId:null}};
@@ -534,7 +594,7 @@ let storageOK=true;
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(S));storageOK=true}
   catch(e){storageOK=false;toast('Could not save to browser storage. Export a backup from Settings.')}
-  scheduleFileSave(); updateSaveStatus();
+  scheduleFileSave(); noteLocalEdit(); updateSaveStatus();
 }
 let saveSoonT; function saveSoon(){clearTimeout(saveSoonT);saveSoonT=setTimeout(save,400)}
 
@@ -551,7 +611,7 @@ const getTask=id=>S.tasks.find(t=>t.id===id);
 const tasksFor=k=>S.tasks.filter(t=>t.date===k);
 const taskSort=(a,b)=>(b.star-a.star)||(a.order-b.order);
 const ensureDay=k=>(S.days[k]??={});
-function newTask(o){return {id:uid(),title:'',date:null,cat:null,est:0,pomos:0,done:false,doneAt:null,star:false,notes:'',subtasks:[],order:Date.now()+Math.random(),created:Date.now(),recur:null,...o}}
+function newTask(o){return {id:uid(),title:'',date:null,cat:null,est:0,pomos:0,done:false,doneAt:null,star:false,notes:'',subtasks:[],project:null,order:Date.now()+Math.random(),created:Date.now(),recur:null,...o}}
 function entriesFor(k){
   const list=S.entries.filter(e=>e.date===k).map(e=>({...e}));
   if(S.tracker && dkey(new Date(S.tracker.start))===k) list.push({id:'live',date:k,start:S.tracker.start,end:Date.now(),cat:S.tracker.cat,note:S.tracker.note,src:'timer',running:true});
@@ -590,23 +650,25 @@ function parseDateWord(w){
   return undefined;
 }
 function parseQuick(str,base){
-  let cat=null,est=0,star=false,date=base;
+  let cat=null,est=0,star=false,date=base,project=null;
   let t=' '+str+' ';
   t=t.replace(/\s#([\p{L}\d_-]+)(?=\s)/gu,(m,w)=>{const c=findCat(w);if(c){cat=c.id;return ' '}return m});
   t=t.replace(/\s~(\d{1,2})(?=\s)/g,(m,n)=>{est=+n;return ' '});
   t=t.replace(/\s!(?=\s)/g,()=>{star=true;return ' '});
   t=t.replace(/\s@([\w.-]+)(?=\s)/g,(m,w)=>{const d=parseDateWord(w);if(d!==undefined){date=d;return ' '}return m});
-  return {title:t.replace(/\s+/g,' ').trim(),cat,est,star,date};
+  t=t.replace(/\s\+([\p{L}\d_-]+)(?=\s)/gu,(m,w)=>{const pj=findProj(w);if(pj){project=pj.id;return ' '}return m});
+  if(project&&!cat) cat=getProj(project).cat||null;
+  return {title:t.replace(/\s+/g,' ').trim(),cat,est,star,date,project};
 }
 
 /* ---------- UI state ---------- */
-const VIEWS=[['today','Today'],['week','Week'],['hours','Hours'],['habits','Habits'],['stats','Stats'],['settings','Settings']];
-const UI={view:(location.hash.slice(1)||'today'),date:todayKey(),statsRange:7,rollDismissed:null,lastToday:todayKey(),reviewWs:null,reviewDismissed:null,expanded:new Set()};
-if(!VIEWS.some(v=>v[0]===UI.view)&&UI.view!=='review') UI.view='today';
+const VIEWS=[['today','Today'],['week','Week'],['projects','Projects'],['hours','Hours'],['habits','Habits'],['stats','Stats'],['settings','Settings']];
+const UI={view:(location.hash.slice(1)||'today'),date:todayKey(),statsRange:7,rollDismissed:null,lastToday:todayKey(),reviewWs:null,reviewDismissed:null,expanded:new Set(),project:null};
+if(!VIEWS.some(v=>v[0]===UI.view)&&UI.view!=='review') UI.view=UI.view==='project'?'projects':'today';
 
 /* ---------- rendering ---------- */
 function applyTheme(){const t=S.settings.theme;const dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light'}
-function renderNav(){$('#navBtns').innerHTML=VIEWS.map(([v,l],i)=>`<button class="nav-btn" data-act="go" data-view="${v}" aria-current="${UI.view===v||(v==='week'&&UI.view==='review')?'page':'false'}" title="${l} (${i+1})">${ic(v)}<span>${l}</span></button>`).join('')}
+function renderNav(){$('#navBtns').innerHTML=VIEWS.map(([v,l],i)=>`<button class="nav-btn" data-act="go" data-view="${v}" aria-current="${UI.view===v||(v==='week'&&UI.view==='review')||(v==='projects'&&UI.view==='project')?'page':'false'}" title="${l} (${i+1})">${ic(v)}<span>${l}</span></button>`).join('')}
 function render(auto=false){
   applyTheme(); renderNav();
   const main=$('#main'), side=$('#side'); const a=document.activeElement; let keep=null, drafts=[];
@@ -615,7 +677,7 @@ function render(auto=false){
     drafts=$$('form[data-submit] input[name]:not([type=date]):not([type=time]):not([type=checkbox])',main).filter(i=>i.value&&!i.dataset.input).map(i=>{const f=i.form;return {sel:`form[data-submit="${f.dataset.submit}"]${f.dataset.date!==undefined?`[data-date="${f.dataset.date}"]`:''} [name="${i.name}"]`,v:i.value}});
     if(a&&!keep&&a.form&&a.name&&main.contains(a)) keep={sel:`form[data-submit="${a.form.dataset.submit}"]${a.form.dataset.date!==undefined?`[data-date="${a.form.dataset.date}"]`:''} [name="${a.name}"]`,s:a.selectionStart,e:a.selectionEnd};
   }
-  const fn={today:renderToday,week:renderWeek,hours:renderHours,habits:renderHabits,stats:renderStats,settings:renderSettings,review:renderReview}[UI.view];
+  const fn={today:renderToday,week:renderWeek,hours:renderHours,habits:renderHabits,stats:renderStats,settings:renderSettings,review:renderReview,projects:renderProjects,project:renderProject}[UI.view];
   main.innerHTML=fn();
   renderSide(); updateSaveStatus();
   for(const d of drafts){const n=main.querySelector(d.sel);if(n) n.value=d.v}
@@ -636,10 +698,12 @@ function dayNav(k,todayLabel='Today'){
 function relLabel(k){const n=dayDiff(todayKey(),k);if(n===0) return 'Today';if(n===1) return 'Tomorrow';if(n===-1) return 'Yesterday';return n>0?`In ${n} days`:`${-n} days ago`}
 
 function dotsHTML(t){const est=t.est||0,done=t.pomos||0;const n=Math.max(est,done);let s='';for(let i=0;i<n;i++) s+=`<span class="dot ${i<done?(i>=est?'over':'f'):''}"></span>`;return s}
-function taskLi(t){
+function taskLi(t,opt={}){
   const focusing=S.pomo.taskId===t.id&&!t.done;
   const rec=t.recur?S.recurring.find(r=>r.id===t.recur):null;
   const meta=[t.cat?chip(t.cat):'',(t.est||t.pomos)?`<span class="dots" title="${t.pomos||0} of ${t.est||0} focus sessions">${dotsHTML(t)}</span>`:'',rec?`<span>${ic('repeat')}${ruleLabel(rec.rule)}</span>`:'',t.notes?`<span title="Has notes">${ic('note')}Notes</span>`:'',focusing?'<span class="in-focus">In focus</span>':''];
+  if(opt.showDate) meta.unshift(`<span>${t.date?fmt(t.date,{weekday:'short',day:'numeric',month:'short'}):'Someday'}</span>`);
+  else if(t.project&&getProj(t.project)) meta.splice(1,0,`<span class="pj-tag">${ic('flag')}${esc(getProj(t.project).name)}</span>`);
   const subs=t.subtasks||[], sd=subs.filter(x=>x.done).length, open=UI.expanded.has(t.id);
   if(subs.length) meta.splice(2,0,`<button class="sub-count ${sd===subs.length?'all':''}" data-act="toggle-expand" data-id="${t.id}" aria-expanded="${open}" title="${open?'Hide':'Show'} steps">${ic('list')}${sd}/${subs.length} steps</button>`);
   const metaH=meta.filter(Boolean).join('');
@@ -671,6 +735,7 @@ function renderToday(){
   </header>
   <label class="intention"><span>Main focus</span><input data-input="intention" value="${esc(day.intention)}" placeholder="The one thing that would make ${forWord} count" autocomplete="off"></label>
   ${weekGoalsLine(weekStart(k))}
+  ${k===tk?deadlinesLine():''}
   ${k===tk&&reviewDue()?`<div class="banner"><span>Your weekly review for week ${isoWeek(reviewTarget())} is ready. It takes about ten minutes.</span><button class="btn" data-act="open-review">Start review</button><button class="btn ghost" data-act="review-dismiss">Not now</button></div>`:''}
   ${overdue.length?`<div class="banner"><span>${plural(overdue.length,'unfinished task')} from earlier days.</span><button class="btn" data-act="roll-all">Move to today</button><button class="btn ghost" data-act="roll-dismiss">Not now</button></div>`:''}
   <div class="today-grid">
@@ -678,7 +743,7 @@ function renderToday(){
       <div class="sec-head"><h2>Tasks</h2><span class="sec-meta">${tasks.length?`${done.length} of ${tasks.length} done`:''}</span>
         ${open.length&&k<=tk?`<button class="btn ghost sm" data-act="push-open" title="Move every unfinished task to the next day">Move unfinished to tomorrow</button>`:''}</div>
       <form class="quick-add" data-submit="quick-add" autocomplete="off">${ic('plus')}<input id="qa" name="t" placeholder="Add a task for ${forWord}" aria-label="New task"></form>
-      <p class="hint">Type <code>#thesis</code> for a category, <code>~3</code> for 3 pomodoros, <code>!</code> for top priority, <code>@fri</code> or <code>@24.11</code> for a date. Press <kbd>N</kbd> to jump here.</p>
+      <p class="hint">Type <code>#thesis</code> for a category, <code>+name</code> for a project, <code>~3</code> for 3 pomodoros, <code>!</code> for top priority, <code>@fri</code> or <code>@24.11</code> for a date. Press <kbd>N</kbd> to jump here.</p>
       ${open.length?`<ul class="task-list">${open.map(taskLi).join('')}</ul>`:`<div class="empty" style="margin-top:14px">${tasks.length?'Everything is done. Nice work.':'No tasks yet. Add one above, or drag one here from the Week view.'}</div>`}
       ${done.length?`<details class="done-list" open><summary>Done (${done.length})</summary><ul class="task-list">${done.map(taskLi).join('')}</ul></details>`:''}
       ${S.habits.length?`<div class="habit-strip"><span>Habits</span>${S.habits.map(h=>`<button class="habit-chip" aria-pressed="${!!h.log[k]}" data-act="habit-toggle" data-id="${h.id}" data-date="${k}">${ic('check')}${esc(h.name)}</button>`).join('')}</div>`:''}
@@ -742,7 +807,7 @@ function renderWeek(){
     return `<div class="wk-col ${k===tk?'is-today':''} ${k<tk?'is-past':''}" data-drop="day" data-date="${k}">
       <button class="wk-head" data-act="open-day" data-date="${k}" title="Open this day"><span class="wk-num">${parseKey(k).getDate()}</span><span class="wk-dow">${fmt(k,{weekday:'short'})}</span></button>
       <div class="wk-meta">${[tr?fmtDur(tr)+' tracked':'',pl?plural(pl,'block'):''].filter(Boolean).join(', ')}</div>
-      <ul class="wk-list">${ts.map(mini).join('')}</ul>
+      <ul class="wk-list">${dueOn(k).map(x=>`<li class="mini msm ${x.done?'done':''}" data-act="open-project" data-id="${x.p.id}" title="${x.ms?'Milestone of '+esc(x.p.name):'Project deadline'}">${ic('flag')}<span>${esc(x.title)}</span></li>`).join('')}${ts.map(mini).join('')}</ul>
       <form class="wk-add" data-submit="wk-add" data-date="${k}" autocomplete="off"><input name="t" placeholder="Add task" aria-label="Add task on ${fmt(k,{weekday:'long'})}"></form></div>`};
   const some=S.tasks.filter(t=>!t.date&&!t.done).sort(taskSort);
   return `
@@ -884,11 +949,13 @@ function renderSettings(){
         <button class="btn" data-act="import-json">Restore from backup</button>
         <button class="btn danger ghost" data-act="wipe">Erase all data</button></div>
       <p class="hint">${fileSupported?(fileHandle?`Backup file: <b>${esc(fileHandle.name)}</b>, ${fileState==='ok'?(lastFileSave?'last written at '+hhmm(lastFileSave):'connected'):fileState==='perm'?'needs permission after a restart':'could not be written'}.`:'No backup file linked yet.'):'Linking a file works in Chrome and Edge. In this browser, use Export backup.'}</p></section>
+    ${installHTML()}
+    ${syncSettingsHTML()}
     <section><h2>Keyboard shortcuts</h2>
       <dl class="kbd-list">${SHORTCUTS.map(([k,d])=>`<dt><kbd>${k}</kbd></dt><dd style="margin:0">${d}</dd>`).join('')}</dl></section>
   </div>`;
 }
-const SHORTCUTS=[['N','Add a task to the day you are viewing'],['P','Start or pause the focus timer'],['T','Go to today'],['← →','Previous or next day (or week)'],['1 to 6','Switch views'],['Esc','Leave a text field or close a dialog']];
+const SHORTCUTS=[['N','Add a task to the day you are viewing'],['P','Start or pause the focus timer'],['T','Go to today'],['← →','Previous or next day (or week)'],['1 to 7','Switch views'],['Esc','Leave a text field or close a dialog']];
 
 /* ---------- side panel ---------- */
 const RING_C=2*Math.PI*96;
@@ -995,6 +1062,7 @@ function taskDialog(id){
   openDialog(`<form class="dlg-form" data-submit="save-task" data-id="${id}" autocomplete="off">
     <h2>Edit task</h2>
     <label class="field"><span>Title</span><input name="title" value="${esc(t.title)}" required autofocus></label>
+    ${S.projects.length?`<label class="field"><span>Project</span><select name="project"><option value="">No project</option>${S.projects.filter(x=>!x.done||x.id===t.project).map(x=>`<option value="${x.id}" ${x.id===t.project?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}
     <div class="row2"><label class="field"><span>Date (empty means Someday)</span><input type="date" name="date" value="${t.date||''}"></label>
       <label class="field"><span>Category</span><select name="cat">${catOptions(t.cat)}</select></label></div>
     <div class="row2"><label class="field"><span>Estimate in pomodoros</span><input type="number" min="0" max="30" name="est" value="${t.est||0}"></label>
@@ -1085,6 +1153,18 @@ const ACT={
   'dlg-sub-del':el=>{dlgSubs.splice(+el.dataset.i,1);renderDlgSubs()},
   'goal-toggle':el=>{const g=goalsArr(el.dataset.ws)[+el.dataset.i];g.done=!g.done;save();render()},
   'open-review':el=>{UI.reviewWs=el.dataset.ws||reviewTarget();go('review')},
+  'open-project':el=>{UI.project=el.dataset.id;go('project')},
+  'install':()=>{if(!installEvt) return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render()})},
+  'sync-now':()=>syncNow(true),
+  'sync-off':()=>{syncCfg={};saveSyncCfg();try{localStorage.removeItem(SYNC_BASE)}catch(e){}sync.state='off';sync.msg='';render();toast('Sync is off on this device. Your data here is unchanged.')},
+  'new-project':()=>projectDialog(null),
+  'edit-project':el=>projectDialog(el.dataset.id),
+  'del-project':el=>{const pj=getProj(el.dataset.id);confirmDialog(`Delete "${esc(pj.name)}"?`,'Its milestones are deleted. Its tasks stay, without a project. You can undo right after.','del-project-yes" data-id="'+pj.id,'Delete project')},
+  'del-project-yes':el=>{snapshot();const id=el.dataset.id;S.projects=S.projects.filter(x=>x.id!==id);S.tasks.forEach(t=>{if(t.project===id) t.project=null});closeDialog();save();go('projects');toast('Project deleted',true)},
+  'project-done':el=>{const pj=getProj(el.dataset.id);pj.done=!pj.done;pj.doneAt=pj.done?Date.now():null;save();render();toast(pj.done?`"${pj.name}" completed`:'Project reopened')},
+  'ms-toggle':el=>{const pj=getProj(el.dataset.id);const m=pj.milestones.find(x=>x.id===el.dataset.ms);m.done=!m.done;save();render()},
+  'ms-edit':el=>milestoneDialog(el.dataset.id,el.dataset.ms),
+  'ms-del':el=>{snapshot();const pj=getProj(el.dataset.id);pj.milestones=pj.milestones.filter(x=>x.id!==el.dataset.ms);closeDialog();save();render();toast('Milestone deleted',true)},
   'review-dismiss':()=>{UI.reviewDismissed=todayKey();render()},
   'review-shift':el=>{UI.reviewWs=addDays(UI.reviewWs,7*+el.dataset.n);render()},
   'rv-move':el=>{const t=getTask(el.dataset.id);if(!t) return;const to=el.dataset.to;snapshot();
@@ -1128,6 +1208,7 @@ const CHANGE={
 document.addEventListener('change',e=>{const el=e.target.closest('[data-change]');if(el&&CHANGE[el.dataset.change]) CHANGE[el.dataset.change](el)});
 document.addEventListener('input',e=>{const el=e.target;
   if(el.dataset?.subText!==undefined){const x=dlgSubs[+el.dataset.subText];if(x) x.title=el.value;return}
+  if(el.dataset?.pnotes){const pj=getProj(el.dataset.pnotes);if(pj){pj.notes=el.value;saveSoon()}return}
   if(el.dataset?.review){(S.reviews[UI.reviewWs]??={})[el.dataset.review]=el.value;saveSoon();return}
   if(el.dataset?.goal!==undefined){goalsArr(el.dataset.ws)[+el.dataset.goal].text=el.value;saveSoon();return}
   const k=el.dataset?.input;if(!k) return;
@@ -1141,6 +1222,7 @@ const SUBMIT={
     const n=$(`.wk-add[data-date="${f.dataset.date}"] input`);n?.focus()},
   'save-task':(f,fd)=>{const t=getTask(f.dataset.id);if(!t) return;
     Object.assign(t,{title:fd.get('title').trim()||t.title,date:fd.get('date')||null,cat:fd.get('cat')||null,est:Math.max(0,+fd.get('est')||0),star:fd.get('star')==='on',notes:fd.get('notes')});
+    if(fd.has('project')) t.project=fd.get('project')||null;
     const pend=f.querySelector('[data-sub-add]')?.value.trim();if(pend) dlgSubs.push({id:uid(),title:pend,done:false});
     t.subtasks=dlgSubs.map(x=>({...x,title:x.title.trim()})).filter(x=>x.title);
     const rule=fd.get('repeat'); let rec=t.recur?S.recurring.find(r=>r.id===t.recur):null;
@@ -1159,6 +1241,13 @@ const SUBMIT={
   'add-entry':(f,fd)=>{const k=fd.get('date');const a=msAt(k,fd.get('start')),z=msAt(k,fd.get('end'));if(z<=a){toast('The end time needs to be after the start time.');return}
     S.entries.push({id:uid(),date:k,start:a,end:z,cat:fd.get('cat')||null,note:fd.get('note').trim(),src:'manual'});save();render();toast(`Added ${fmtDur(z-a)}`)},
   'tr-start':(f,fd)=>trackerStart(fd.get('cat'),fd.get('note')),
+  'sync-connect':(f,fd)=>{const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Connecting';syncConnect(String(fd.get('token')),String(fd.get('pass')))},
+  'save-project':(f,fd)=>{const name=String(fd.get('name')).trim();if(!name) return;let pj=getProj(f.dataset.id);
+    if(!pj){pj={id:uid(),name,due:null,cat:null,notes:'',milestones:[],done:false,doneAt:null,created:Date.now()};S.projects.push(pj)}
+    Object.assign(pj,{name,due:fd.get('due')||null,cat:fd.get('cat')||null,notes:fd.get('notes')??pj.notes});closeDialog();save();UI.project=pj.id;go('project')},
+  'save-ms':(f,fd)=>{const pj=getProj(f.dataset.id);const m=pj.milestones.find(x=>x.id===f.dataset.ms);const title=String(fd.get('title')).trim();if(!m||!title) return;m.title=title;m.due=fd.get('due')||null;closeDialog();save();render()},
+  'ms-add':(f,fd)=>{const pj=getProj(f.dataset.id);const title=String(fd.get('title')).trim();if(!pj||!title) return;pj.milestones.push({id:uid(),title,due:fd.get('due')||null,done:false});save();render();$('.ms-add input[name=title]')?.focus()},
+  'proj-add':(f)=>{const pj=getProj(f.dataset.id);const v=f.t.value.trim();if(!pj||!v) return;const q=parseQuick(v,null);if(!q.title) return;q.project=pj.id;if(!q.cat) q.cat=pj.cat;S.tasks.push(newTask(q));save();render();$('#pj-qa')?.focus()},
   'add-sub':(f)=>{const t=getTask(f.dataset.id);const v=f.t.value.trim();if(!t||!v) return;t.subtasks.push({id:uid(),title:v,done:false});f.t.value='';save();render();$(`form[data-submit="add-sub"][data-id="${t.id}"] input`)?.focus()},
   'make-timesheet':()=>{const v=tsForm();if(v) printTimesheet(v)},
   'add-habit':(f,fd)=>{const n=fd.get('name').trim();if(!n) return;S.habits.push({id:uid(),name:n,log:{}});save();render()},
@@ -1317,6 +1406,7 @@ function renderReview(){
     <section class="step"><div class="step-n">4</div><div>
       <h2>Plan next week</h2><p class="lead">Week ${isoWeek(nws)}: set up to three goals, then pull in anything waiting in Someday.${nextCount?` ${plural(nextCount,'task')} already planned.`:''}</p>
       <div class="goals">${goalInputs(nws)}</div>
+      ${upcoming(21).length?`<h3>Deadlines in the next three weeks</h3><ul class="rv-list">${upcoming(21).map(x=>`<li><b>${esc(x.title)}</b>${x.ms?` <span class="muted">(${esc(x.p.name)})</span>`:''}<small>${fmt(x.k,{weekday:'long',day:'numeric',month:'short'})}, ${dueLabel(x.k).toLowerCase()}</small></li>`).join('')}</ul>`:''}
       ${some.length?`<h3>Waiting in Someday</h3>${some.map(t=>`<div class="left-row"><div><span>${esc(t.title)}</span>${t.cat?`<div class="t-meta">${chip(t.cat)}</div>`:''}</div><div class="acts"><button class="btn sm" data-act="rv-pull" data-id="${t.id}">Add to next week</button></div></div>`).join('')}`:''}
     </div></section>
     <section class="step"><div class="step-n">5</div><div>
@@ -1324,6 +1414,262 @@ function renderReview(){
       <button class="btn primary" data-act="rv-finish">${rv.done?'Save and open next week':'Finish review'}</button>
     </div></section>
   </div>`;
+}
+
+/* ---------- 1.3: installable app ---------- */
+const isHttp=location.protocol==='https:'||location.protocol==='http:';
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let installEvt=null;
+if(isHttp){
+  const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
+  if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(UI.view==='settings') render()});
+window.addEventListener('appinstalled',()=>{installEvt=null;toast('Tagwerk is installed. Open it from your Start menu, taskbar or home screen.');if(UI.view==='settings') render()});
+function installHTML(){
+  const body=isStandalone()?'<p class="muted" style="margin:0">You are using the installed app.</p>'
+    :installEvt?'<div><button class="btn primary" data-act="install">Install Tagwerk</button></div><p class="hint">It gets its own window and a Start menu entry, and works offline.</p>'
+    :isHttp?'<p class="muted" style="margin:0">Use your browser to install it. In Chrome or Edge, click the install icon in the address bar or choose "Install Tagwerk" in the menu. On an iPhone, open this page in Safari, tap Share, then "Add to Home Screen". On Android, choose "Install app" or "Add to Home screen" in the Chrome menu.</p>'
+    :'<p class="muted" style="margin:0">You opened Tagwerk from a file on this computer. To install it as an app, or to use it on your phone, open it from its web address on GitHub Pages instead (the README explains how). Turn on sync below to take your data with you.</p>';
+  return `<section><h2>Install as an app</h2>${body}</section>`;
+}
+
+/* ---------- 1.3: encrypted sync through a secret GitHub gist ---------- */
+const SYNC_KEY='tagwerk.sync', SYNC_BASE='tagwerk.syncBase', SYNC_FILE='tagwerk-sync.json';
+let syncCfg=(()=>{try{return JSON.parse(localStorage.getItem(SYNC_KEY))||{}}catch(e){return {}}})();
+const sync={busy:false,state:'idle',msg:'',timer:null,applying:false,pending:false};
+function saveSyncCfg(){try{localStorage.setItem(SYNC_KEY,JSON.stringify(syncCfg))}catch(e){}}
+const syncOn=()=>!!(syncCfg.token&&syncCfg.gistId&&syncCfg.pass);
+function noteLocalEdit(){if(!syncOn()||sync.applying) return;syncCfg.localEdit=Date.now();saveSyncCfg();sync.pending=true;clearTimeout(sync.timer);sync.timer=setTimeout(()=>syncNow(),8000)}
+function setSync(state,msg=''){sync.state=state;sync.msg=msg;updateSaveStatus();const el=$('#syncStatus');if(el){el.textContent=msg;el.className=state==='error'?'danger-text':''}}
+function syncBadge(){
+  if(!syncOn()) return '';
+  if(sync.state==='busy') return '<span class="sync-busy">Syncing</span>';
+  if(sync.state==='error') return `<button data-act="go" data-view="settings" title="${esc(sync.msg)}">Sync problem</button>`;
+  if(sync.state==='offline') return '<span title="Tagwerk will try again when you are online">Sync waiting</span>';
+  return `<span class="sync-ok" title="${syncCfg.last?'Last synced at '+hhmm(syncCfg.last):''}">Synced</span>`;
+}
+const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const keyCache=new Map();
+async function syncKey(pass,salt){
+  const id=salt+'|'+pass; if(keyCache.has(id)) return keyCache.get(id);
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:unb64(salt),iterations:250000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  keyCache.set(id,k); return k;
+}
+async function encryptDoc(obj){
+  if(!syncCfg.salt) syncCfg.salt=b64(crypto.getRandomValues(new Uint8Array(16)));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await syncKey(syncCfg.pass,syncCfg.salt),new TextEncoder().encode(JSON.stringify(obj)));
+  return {app:'tagwerk',format:1,updated:Date.now(),cipher:'AES-GCM 256, key from PBKDF2-SHA256 with 250000 rounds',salt:syncCfg.salt,iv:b64(iv),data:b64(new Uint8Array(ct))};
+}
+async function decryptDoc(doc){
+  try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(doc.iv)},await syncKey(syncCfg.pass,doc.salt),unb64(doc.data));syncCfg.salt=doc.salt;return JSON.parse(new TextDecoder().decode(pt))}
+  catch(e){throw new Error('Could not unlock the synced data. Check that you use the same sync passphrase on every device.')}
+}
+async function gh(path,opt={}){
+  let r;
+  try{r=await fetch('https://api.github.com'+path,{...opt,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+syncCfg.token,'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}})}
+  catch(e){const err=new Error('No connection to GitHub. Tagwerk will try again later.');err.offline=true;throw err}
+  if(!r.ok) throw new Error(r.status===401?'GitHub did not accept the token. It may have expired or been revoked.':(r.status===403||r.status===429)?'GitHub is limiting requests right now, or the token lacks the gist permission.':r.status===404?'The sync gist could not be found. Turn sync off and on again.':`GitHub answered with error ${r.status}.`);
+  return r.status===204?null:r.json();
+}
+async function fetchRemote(){
+  const g=await gh(`/gists/${syncCfg.gistId}`); const f=g.files&&g.files[SYNC_FILE]; if(!f) return null;
+  let txt=f.content; if(f.truncated) txt=await (await fetch(f.raw_url,{cache:'no-store'})).text();
+  if(!txt||!txt.trim()) return null;
+  const doc=JSON.parse(txt); return {doc,data:await decryptDoc(doc)};
+}
+const syncable=st=>{const {pomo,trDraft,...rest}=st;return JSON.parse(JSON.stringify(rest))};
+const isPlain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const isIdArr=x=>Array.isArray(x)&&x.every(e=>isPlain(e)&&typeof e.id==='string');
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+// Three-way merge against the last synced copy: whatever changed on one side wins,
+// lists of records merge by id, and only a true clash on the same field picks the newer side.
+function merge3(b,l,r,preferLocal){
+  if(same(l,r)) return l; if(same(l,b)) return r; if(same(r,b)) return l;
+  if(isPlain(l)&&isPlain(r)){const bo=isPlain(b)?b:{},out={};for(const k of new Set([...Object.keys(l),...Object.keys(r)])){const v=merge3(bo[k],l[k],r[k],preferLocal);if(v!==undefined) out[k]=v}return out}
+  if(isIdArr(l)&&isIdArr(r)&&(b==null||isIdArr(b))){
+    const bm=new Map((b||[]).map(e=>[e.id,e])),lm=new Map(l.map(e=>[e.id,e])),rm=new Map(r.map(e=>[e.id,e])),out=[];
+    for(const id of [...lm.keys(),...[...rm.keys()].filter(k=>!lm.has(k))]){const v=merge3(bm.get(id),lm.get(id),rm.get(id),preferLocal);if(v!==undefined) out.push(v)}
+    return out;
+  }
+  return preferLocal?l:r;
+}
+const isFresh=st=>!st.tasks.length&&!st.entries.length&&!st.blocks.length&&!(st.projects||[]).length&&!Object.keys(st.days||{}).length;
+function dedupeHabits(st){const seen=new Map();st.habits=(st.habits||[]).filter(h=>{const k=h.name.trim().toLowerCase(),f=seen.get(k);if(f){Object.assign(f.log,h.log);return false}seen.set(k,h);return true})}
+async function syncNow(manual=false){
+  if(!syncOn()||sync.busy) return;
+  sync.busy=true; sync.pending=false; clearTimeout(sync.timer); setSync('busy');
+  try{
+    const remote=await fetchRemote();
+    let base=null; try{base=JSON.parse(localStorage.getItem(SYNC_BASE)||'null')}catch(e){}
+    const local=syncable(S);
+    let merged;
+    if(!remote) merged=local;
+    else if(!base&&isFresh(local)) merged=remote.data;
+    else{merged=merge3(base??undefined,local,remote.data,(syncCfg.localEdit||0)>(remote.doc.updated||0));if(!base) dedupeHabits(merged)}
+    const changedHere=!same(merged,local);
+    if(changedHere){sync.applying=true;S=migrate({...merged,pomo:S.pomo,trDraft:S.trDraft});save();sync.applying=false;render(true)}
+    const out=syncable(S);
+    if(!remote||!same(out,remote.data)){const doc=await encryptDoc(out);await gh(`/gists/${syncCfg.gistId}`,{method:'PATCH',body:JSON.stringify({files:{[SYNC_FILE]:{content:JSON.stringify(doc)}}})})}
+    try{localStorage.setItem(SYNC_BASE,JSON.stringify(out))}catch(e){}
+    syncCfg.last=Date.now(); saveSyncCfg(); setSync('ok');
+    if(manual) toast(changedHere?'Synced. Changes from your other devices are in.':'Synced. Everything is up to date.');
+  }catch(e){
+    sync.applying=false; setSync(e.offline?'offline':'error',e.message);
+    if(manual) toast(e.message);
+  }finally{
+    sync.busy=false;
+    if(sync.pending){clearTimeout(sync.timer);sync.timer=setTimeout(()=>syncNow(),8000)}
+  }
+}
+async function syncConnect(token,pass){
+  const prev={...syncCfg};
+  syncCfg={token:token.trim(),pass}; setSync('busy');
+  try{
+    const list=await gh('/gists?per_page=100');
+    const found=(list||[]).find(g=>g.files&&g.files[SYNC_FILE]);
+    if(found){syncCfg.gistId=found.id;await fetchRemote();try{localStorage.removeItem(SYNC_BASE)}catch(e){}}
+    else{
+      const data=syncable(S), doc=await encryptDoc(data);
+      const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:'Tagwerk sync data (encrypted)',public:false,files:{[SYNC_FILE]:{content:JSON.stringify(doc)}}})});
+      syncCfg.gistId=g.id; try{localStorage.setItem(SYNC_BASE,JSON.stringify(data))}catch(e){}
+    }
+    saveSyncCfg(); await syncNow();
+    if(sync.state==='ok') toast(found?'Sync is on. Data from your other devices is merged in.':'Sync is on. Turn it on on your other devices with a token from the same GitHub account and the same passphrase.');
+  }catch(e){syncCfg=prev;saveSyncCfg();setSync('idle');toast(e.message)}
+  render();
+}
+function syncSettingsHTML(){
+  if(syncOn()){
+    const last=syncCfg.last?`Last synced at ${hhmm(syncCfg.last)}${syncCfg.last<Date.now()-864e5?` on ${fmt(dkey(new Date(syncCfg.last)),{day:'numeric',month:'short'})}`:''}.`:'';
+    return `<section><h2>Sync between devices</h2>
+      <p style="margin:0">Sync is on. ${last} <span id="syncStatus" class="${sync.state==='error'?'danger-text':''}">${esc(sync.msg)}</span></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="sync-now">Sync now</button><button class="btn danger ghost" data-act="sync-off">Turn off sync on this device</button></div>
+      <p class="hint">Your data is encrypted in this browser before it goes to a secret gist on your GitHub account (<a href="https://gist.github.com/${esc(syncCfg.gistId)}" target="_blank" rel="noopener">view the gist</a>); without the passphrase it is unreadable. Changes sync a few seconds after you make them, when you switch back to Tagwerk, and every 5 minutes.</p></section>`;
+  }
+  return `<section><h2>Sync between devices</h2>
+    <p class="muted" style="margin:0">Keep your laptop and phone in step through a secret gist on your GitHub account. Tagwerk encrypts everything in this browser with a passphrase you choose before uploading it, so the gist only holds unreadable text.</p>
+    <ol class="steps-list">
+      <li><a href="https://github.com/settings/tokens/new?scopes=gist&description=Tagwerk%20sync" target="_blank" rel="noopener">Create a GitHub token</a> with only the <b>gist</b> permission. Pick an expiry date and click "Generate token".</li>
+      <li>Paste the token below and choose a sync passphrase of at least 8 characters. Use a token from the same GitHub account and the same passphrase on every device.</li>
+    </ol>
+    <form class="sync-form" data-submit="sync-connect" autocomplete="off">
+      <label class="field"><span>GitHub token</span><input type="password" name="token" required autocomplete="off" spellcheck="false" placeholder="Paste the token"></label>
+      <label class="field"><span>Sync passphrase</span><input type="password" name="pass" required minlength="8" autocomplete="new-password"></label>
+      <div><button class="btn primary" type="submit">Turn on sync</button></div>
+    </form>
+    <p class="hint">The token and passphrase are stored only in this browser. If you forget the passphrase, the synced copy can't be opened, but the data on each device stays as it is.</p></section>`;
+}
+if(syncOn()) setTimeout(()=>syncNow(),1500);
+setInterval(()=>{if(syncOn()&&!document.hidden) syncNow()},5*60000);
+document.addEventListener('visibilitychange',()=>{
+  if(!syncOn()) return;
+  if(document.hidden){if(sync.pending) syncNow()}
+  else if(!syncCfg.last||Date.now()-syncCfg.last>30000) syncNow();
+});
+
+/* ---------- 1.2: projects, milestones, deadlines ---------- */
+const getProj=id=>S.projects.find(x=>x.id===id);
+function findProj(w){const n=s=>s.toLowerCase().replace(/[^\p{L}\d]/gu,'');const lw=n(w);if(!lw) return null;const act=S.projects.filter(x=>!x.done);return act.find(x=>n(x.name)===lw)||act.find(x=>n(x.name).startsWith(lw))||null}
+function dueLabel(k){const n=dayDiff(todayKey(),k);return n===0?'Due today':n===1?'Due tomorrow':n>0?`${n} days left`:`${plural(-n,'day')} overdue`}
+function dueClass(k){if(!k) return '';const n=dayDiff(todayKey(),k);return n<0?'over':n<=3?'soon':''}
+function projStats(pj){
+  const ts=S.tasks.filter(t=>t.project===pj.id), ids=new Set(ts.map(t=>t.id));
+  const done=ts.filter(t=>t.done).length, ms=pj.milestones||[], md=ms.filter(m=>m.done).length, total=ts.length+ms.length;
+  const focus=S.sessions.filter(x=>ids.has(x.taskId)).reduce((a,x)=>a+(x.end-x.start),0);
+  const next=ms.filter(m=>!m.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'))[0]||null;
+  return {ts,open:ts.length-done,done,ms,md,total,pct:total?Math.round((done+md)/total*100):0,focus,next};
+}
+function upcoming(days=14){
+  const lim=addDays(todayKey(),days), out=[];
+  for(const pj of S.projects){ if(pj.done) continue;
+    if(pj.due&&pj.due<=lim) out.push({k:pj.due,title:pj.name,p:pj,ms:null});
+    for(const m of pj.milestones||[]) if(!m.done&&m.due&&m.due<=lim) out.push({k:m.due,title:m.title,p:pj,ms:m}); }
+  return out.sort((a,b)=>a.k.localeCompare(b.k));
+}
+function dueOn(k){const out=[];for(const pj of S.projects){if(pj.due===k&&!pj.done) out.push({title:pj.name,p:pj,ms:null,done:false});for(const m of pj.milestones||[]) if(m.due===k) out.push({title:m.title,p:pj,ms:m,done:m.done})}return out}
+function deadlinesLine(){
+  const items=upcoming(14).slice(0,4); if(!items.length) return '';
+  return `<div class="deadlines"><span>Deadlines</span>${items.map(x=>`<button class="dl ${dueClass(x.k)}" data-act="open-project" data-id="${x.p.id}" title="${esc(fmt(x.k,{weekday:'long',day:'numeric',month:'long'}))}">${ic('flag')}${esc(x.title)}${x.ms?`<small>${esc(x.p.name)}</small>`:''}<i>${dueLabel(x.k).toLowerCase()}</i></button>`).join('')}</div>`;
+}
+function countHTML(k){
+  if(!k) return '<div class="count"><span>No deadline</span></div>';
+  const n=dayDiff(todayKey(),k), d=fmt(k,{weekday:'short',day:'numeric',month:'short'});
+  if(n===0) return `<div class="count"><b>Today</b><span>is the deadline</span></div>`;
+  return n>0?`<div class="count"><b>${n}</b><span>${n===1?'day':'days'} left, due ${d}</span></div>`:`<div class="count"><b>${-n}</b><span>${-n===1?'day':'days'} overdue, was due ${d}</span></div>`;
+}
+function projCard(pj){
+  const st=projStats(pj);
+  return `<button class="proj ${pj.done?'':dueClass(pj.due)}" style="--c:${catColor(pj.cat)}" data-act="open-project" data-id="${pj.id}">
+    <div class="proj-top"><h2>${esc(pj.name)}</h2>${pj.cat?chip(pj.cat):''}</div>
+    ${pj.done?`<div class="count"><span>Completed ${pj.doneAt?fmt(dkey(new Date(pj.doneAt)),{day:'numeric',month:'short',year:'numeric'}):''}</span></div>`:countHTML(pj.due)}
+    <div><div class="bar"><i style="--c:${catColor(pj.cat)};width:${st.pct}%"></i></div></div>
+    <div class="proj-line"><span>${st.total?`${st.done+st.md} of ${st.total} done`:'Nothing planned yet'}</span><span>${st.pct}%</span></div>
+    ${st.next?`<div class="proj-line"><span>Next milestone</span><b>${esc(st.next.title)}${st.next.due?`, ${fmt(st.next.due,{day:'numeric',month:'short'})}`:''}</b></div>`:''}
+    <div class="proj-foot"><span>${plural(st.open,'open task')}</span>${st.focus?`<span>${fmtDur(st.focus)} focused</span>`:''}</div>
+  </button>`;
+}
+function renderProjects(){
+  const act=S.projects.filter(x=>!x.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')), done=S.projects.filter(x=>x.done);
+  return `
+  <header class="view-head"><div><h1>Projects</h1><p class="sub">${act.length?`${plural(act.length,'active project')}, sorted by deadline`:'Group tasks under a goal with a deadline and milestones.'}</p></div>
+    <div class="head-nav"><button class="btn primary" data-act="new-project">${ic('plus')}New project</button></div></header>
+  ${act.length?`<div class="proj-grid">${act.map(projCard).join('')}</div>`:`<div class="empty">No projects yet. Create one for something with a deadline, like your thesis submission, and break it into milestones and tasks.</div>`}
+  <p class="hint" style="margin-top:16px">Add a task to a project from anywhere with <code>+name</code>, for example <code>Fix plots +thesis</code>.</p>
+  ${done.length?`<details class="proj-done"><summary>Completed (${done.length})</summary><div class="proj-grid">${done.map(projCard).join('')}</div></details>`:''}`;
+}
+function renderProject(){
+  const pj=getProj(UI.project); if(!pj){UI.view='projects';return renderProjects()}
+  const st=projStats(pj);
+  const open=st.ts.filter(t=>!t.done).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||taskSort(a,b));
+  const done=st.ts.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+  const ms=(pj.milestones||[]).slice().sort((a,b)=>(a.done-b.done)||(a.due||'9999').localeCompare(b.due||'9999'));
+  return `
+  <button class="back" data-act="go" data-view="projects">${ic('left')}All projects</button>
+  <div class="pj-head ${pj.done?'':dueClass(pj.due)}">
+    <div><h1>${esc(pj.name)}</h1><div class="pj-meta">${pj.cat?chip(pj.cat):''}${pj.due?`<span>Due ${fmt(pj.due,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span>`:''}${pj.done?'<span class="rel" style="background:var(--leaf-soft)">Completed</span>':''}</div></div>
+    ${pj.done?'':countHTML(pj.due)}
+  </div>
+  <div class="pj-progress"><div class="bar"><i style="--c:${catColor(pj.cat)};width:${st.pct}%"></i></div><span>${st.total?`${st.done+st.md} of ${st.total} done (${st.pct}%)`:'Nothing planned yet'}</span>${st.focus?`<span>${fmtDur(st.focus)} focused</span>`:''}
+    <span class="grow"></span><button class="btn sm" data-act="edit-project" data-id="${pj.id}">Edit</button><button class="btn sm" data-act="project-done" data-id="${pj.id}">${pj.done?'Reopen':'Mark complete'}</button></div>
+  <div class="two-col">
+    <section>
+      <div class="sec-head"><h2>Tasks</h2><span class="sec-meta">${plural(open.length,'open task')}</span></div>
+      <form class="quick-add" data-submit="proj-add" data-id="${pj.id}" autocomplete="off">${ic('plus')}<input id="pj-qa" name="t" placeholder="Add a task to this project" aria-label="New task in ${esc(pj.name)}"></form>
+      <p class="hint">Tasks without a date wait in Someday. Add <code>@fri</code> or <code>@4.12</code> to schedule one.</p>
+      ${open.length?`<ul class="task-list">${open.map(t=>taskLi(t,{showDate:true})).join('')}</ul>`:'<div class="empty" style="margin-top:14px">No open tasks in this project.</div>'}
+      ${done.length?`<details class="done-list"><summary>Done (${done.length})</summary><ul class="task-list">${done.map(t=>taskLi(t,{showDate:true})).join('')}</ul></details>`:''}
+    </section>
+    <section>
+      <div class="sec-head"><h2>Milestones</h2><span class="sec-meta">${st.md} of ${st.ms.length} reached</span></div>
+      ${ms.length?`<ul class="ms-list">${ms.map(m=>`<li class="ms ${m.done?'done':dueClass(m.due)}"><button class="check xs" data-act="ms-toggle" data-id="${pj.id}" data-ms="${m.id}" aria-label="${m.done?'Mark milestone as open':'Mark milestone as reached'}" style="${m.done?'background:var(--leaf);border-color:var(--leaf);color:#fff':''}">${ic('check')}</button><span class="ms-t" data-act="ms-edit" data-id="${pj.id}" data-ms="${m.id}">${esc(m.title)}</span><span class="when">${m.due?(m.done?fmt(m.due,{day:'numeric',month:'short'}):`${fmt(m.due,{day:'numeric',month:'short'})}, ${dueLabel(m.due).toLowerCase()}`):'No date'}</span><button class="icon-btn sm" data-act="ms-edit" data-id="${pj.id}" data-ms="${m.id}" aria-label="Edit milestone" title="Edit">${ic('edit')}</button></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">Milestones are checkpoints on the way, like "Chapter 2 draft to supervisor".</p>'}
+      <form class="ms-add" data-submit="ms-add" data-id="${pj.id}" autocomplete="off"><input name="title" placeholder="Add a milestone" aria-label="Milestone"><input type="date" name="due" aria-label="Milestone date"><button class="btn" type="submit">Add</button></form>
+      <div class="sec-head" style="margin-top:30px"><h2>Notes</h2></div>
+      <textarea class="pj-notes" id="pj-notes" data-pnotes="${pj.id}" placeholder="Scope, links, supervisor feedback, anything to keep in one place" aria-label="Project notes">${esc(pj.notes)}</textarea>
+    </section>
+  </div>`;
+}
+function projectDialog(id){
+  const pj=id?getProj(id):null;
+  openDialog(`<form class="dlg-form" data-submit="save-project" data-id="${pj?.id||''}" autocomplete="off">
+    <h2>${pj?'Edit project':'New project'}</h2>
+    <label class="field"><span>Name</span><input name="name" value="${esc(pj?.name)}" placeholder="For example: Thesis submission" required autofocus></label>
+    <div class="row2"><label class="field"><span>Deadline (optional)</span><input type="date" name="due" value="${pj?.due||''}"></label>
+      <label class="field"><span>Category for its tasks</span><select name="cat">${catOptions(pj?.cat)}</select></label></div>
+    <div class="dlg-actions">${pj?`<button type="button" class="btn danger ghost" data-act="del-project" data-id="${pj.id}">Delete</button>`:''}<span class="grow"></span><button type="button" class="btn ghost" data-act="dlg-close">Cancel</button><button class="btn primary" type="submit">${pj?'Save project':'Create project'}</button></div>
+  </form>`);
+}
+function milestoneDialog(pid,mid){
+  const pj=getProj(pid), m=pj?.milestones.find(x=>x.id===mid); if(!m) return;
+  openDialog(`<form class="dlg-form" data-submit="save-ms" data-id="${pid}" data-ms="${mid}" autocomplete="off">
+    <h2>Edit milestone</h2>
+    <label class="field"><span>Milestone</span><input name="title" value="${esc(m.title)}" required autofocus></label>
+    <label class="field"><span>Date</span><input type="date" name="due" value="${m.due||''}"></label>
+    <div class="dlg-actions"><button type="button" class="btn danger ghost" data-act="ms-del" data-id="${pid}" data-ms="${mid}">Delete</button><span class="grow"></span><button type="button" class="btn ghost" data-act="dlg-close">Cancel</button><button class="btn primary" type="submit">Save milestone</button></div>
+  </form>`);
 }
 
 /* ---------- 1.1: monthly timesheet ---------- */
@@ -1397,7 +1743,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='t'){UI.date=todayKey();render()}
   else if(e.key==='ArrowLeft'&&['today','week','hours'].includes(UI.view)){e.preventDefault();shift(-1)}
   else if(e.key==='ArrowRight'&&['today','week','hours'].includes(UI.view)){e.preventDefault();shift(1)}
-  else if(/^[1-6]$/.test(k)) go(VIEWS[+k-1][0]);
+  else if(/^[1-7]$/.test(k)) go(VIEWS[+k-1][0]);
 });
 
 /* ---------- export / import / backup file ---------- */
@@ -1426,7 +1772,7 @@ async function linkFile(){try{const h=await window.showSaveFilePicker({suggested
 async function reconnectFile(){try{const p=await fileHandle.requestPermission({mode:'readwrite'});fileState=p==='granted'?'ok':'perm';if(fileState==='ok') await writeFile();render()}catch(e){toast('Permission was not granted.')}}
 function updateSaveStatus(){
   const el=$('#saveStatus'); if(!el) return;
-  el.innerHTML=`<span title="${storageOK?'Saved in this browser':'Browser storage failed'}"><span class="save-dot ${storageOK?'':'warn'}"></span>${storageOK?'Saved':'Not saved'}</span>${fileHandle?(fileState==='ok'?'<span title="Backup file is up to date">File backup on</span>':`<button data-act="reconnect-file" title="Allow writing to ${esc(fileHandle.name)}">Reconnect backup</button>`):''}`;
+  el.innerHTML=`<span title="${storageOK?'Saved in this browser':'Browser storage failed'}"><span class="save-dot ${storageOK?'':'warn'}"></span>${storageOK?'Saved':'Not saved'}</span>${fileHandle?(fileState==='ok'?'<span title="Backup file is up to date">File backup on</span>':`<button data-act="reconnect-file" title="Allow writing to ${esc(fileHandle.name)}">Reconnect backup</button>`):''}${syncBadge()}`;
 }
 
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>applyTheme());
