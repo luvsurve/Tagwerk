@@ -6,6 +6,7 @@ A personal planner for tasks, schedule, hours, focus and projects. It runs entir
 
 - **On this computer:** double-click **Tagwerk.html** to open it in Chrome or Edge.
 - **As an installed app and on your phone:** open it from GitHub Pages (see below), then install it.
+- **Your own copy:** fork it or download it, see [Get your own copy](#get-your-own-copy).
 
 ## Screenshots
 
@@ -77,11 +78,41 @@ Example: `Draft evaluation chapter +thesis ~4 ! @mon`
 
 `N` new task, `P` start/pause the timer, `T` today, `←` `→` previous/next day or week, `1`–`7` switch views.
 
+## Get your own copy
+
+Tagwerk has no server and no sign-up. Everything you enter is stored in your own browser, so nobody else, including the author of this repository, can see your data.
+
+**Try it right away.** Open **https://luvsurve.github.io/Tagwerk/**. Your tasks and hours stay in your browser and are never sent to GitHub.
+
+**Fork it.** This is the best option for daily use: you get your own copy at your own web address, and it only changes when you decide.
+
+1. Sign in to GitHub, click **Fork** at the top of this repository's page, then **Create fork**. You now have `your-username/Tagwerk`.
+2. In your fork, turn on GitHub Pages as described in [Use it as an app](#use-it-as-an-app-github-pages). Your copy is then at `https://your-username.github.io/Tagwerk/`.
+3. When this repository gets new features, open your fork on GitHub and click **Sync fork**, then **Update branch**.
+
+**Run it from your computer.** Clone the repository, or click **Code → Download ZIP** and unzip it:
+
+```
+git clone https://github.com/luvsurve/Tagwerk.git
+```
+
+Then double-click `Tagwerk.html`. There is nothing to install or build. Everything works when it's opened as a file, except installing it as an app and the offline cache, which need a web address such as GitHub Pages.
+
+**Make it yours.**
+
+- Rename, recolour or add categories in **Settings → Categories**. The starting categories (Thesis, HiWi, Job search, Study, Personal, Admin) come from the author's own use.
+- To change what a fresh copy starts with, edit `DEFAULT_CATS` and `DEF_SETTINGS` near the top of the script in `Tagwerk.html`. This only affects browsers that haven't used Tagwerk yet.
+- Sync uses your own GitHub token and creates a secret gist on your own account. Your data never goes anywhere near the original repository.
+
+Found a bug or have an idea? Open an issue in this repository.
+
 ## Use it as an app (GitHub Pages)
 
-1. On GitHub, open the repository, then **Settings → Pages**.
+These steps work for this repository and for any fork.
+
+1. On GitHub, open the repository, then **Settings → Pages**. This is the repository's Settings tab, not your account settings.
 2. Under "Build and deployment", set **Source** to "Deploy from a branch". Choose the branch **main** and the folder **/ (root)**, then click **Save**.
-3. After a minute or two, Tagwerk is available at **https://luvsurve.github.io/Tagwerk/**.
+3. After a minute or two, Tagwerk is available at `https://your-username.github.io/Tagwerk/`. For this repository, that's **https://luvsurve.github.io/Tagwerk/**.
 4. Install it:
    - **Windows (Chrome or Edge):** open the address and click the install icon in the address bar, or use **Settings → Install as an app** in Tagwerk. It then has its own window and Start menu entry.
    - **Android (Chrome):** open the menu and choose **Install app** or **Add to Home screen**.
