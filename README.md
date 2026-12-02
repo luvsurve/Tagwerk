@@ -2,8 +2,41 @@
 
 A personal planner for tasks, schedule, hours, focus and projects. It runs entirely in your browser and works offline.
 
+![Tagwerk's Today view: tasks with steps and a running focus session, the day's schedule next to the time actually tracked, and the focus timer](docs/screenshots/today.png)
+
 - **On this computer:** double-click **Tagwerk.html** to open it in Chrome or Edge.
 - **As an installed app and on your phone:** open it from GitHub Pages (see below), then install it.
+
+## Screenshots
+
+The screenshots show made-up demo data.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/week.png" alt="Week view with weekly goals and tasks spread across the days"><br><b>Week</b>: weekly goals, tasks for each day, and milestones on their due date.</td>
+<td width="50%"><img src="docs/screenshots/project.png" alt="Project page with a countdown, tasks, milestones and notes"><br><b>Project</b>: countdown to the deadline, milestones, its own tasks and notes.</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/projects.png" alt="Projects overview sorted by deadline"><br><b>Projects</b>: every project with its countdown and progress.</td>
+<td><img src="docs/screenshots/hours.png" alt="Hours view with weekly hours per category against targets"><br><b>Hours</b>: weekly hours per category against your targets, and every entry.</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/stats.png" alt="Stats with tracked hours per day and focus sessions per day"><br><b>Stats</b>: tracked hours per day by category, and focus sessions against your daily goal.</td>
+<td><img src="docs/screenshots/review.png" alt="Weekly review in five steps"><br><b>Weekly review</b>: look back, reflect, clear what's left, plan next week.</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/timesheet.png" alt="Printable monthly timesheet in German and English"><br><b>Monthly timesheet</b>: a printable Stundenzettel with breaks, totals and signature lines.</td>
+<td><img src="docs/screenshots/dark.png" alt="Today view in dark mode"><br><b>Dark mode</b>: follows your system setting, or choose it in Settings.</td>
+</tr>
+</table>
+
+<p>
+<img src="docs/screenshots/phone-today.png" width="260" alt="Tagwerk on a phone: focus timer and time tracker">
+&nbsp;&nbsp;
+<img src="docs/screenshots/phone-tasks.png" width="260" alt="Tagwerk on a phone: week goals, deadlines and tasks">
+</p>
+
+<b>On a phone</b>: install it from GitHub Pages and keep it in step with your laptop through sync.
 
 ## What's inside
 
@@ -91,8 +124,14 @@ How sync behaves:
 | `Tagwerk.html` | the whole app |
 | `index.html` | forwards the GitHub Pages address to the app |
 | `manifest.webmanifest`, `sw.js`, `icons/` | make it installable and available offline |
+| `docs/screenshots/` | the images in this README |
 
 ## Changelog
+
+**1.3.1**
+- Linking a backup file checks what's already in it, and a copy with no data never overwrites a backup file that has data.
+- Restoring an empty backup asks first, and a restore tells you what it loaded.
+- Better phone layout for tasks and deadlines.
 
 **1.3**
 - Installable app with offline support when opened from GitHub Pages.
