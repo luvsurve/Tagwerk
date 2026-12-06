@@ -405,6 +405,74 @@ details.proj-done summary{cursor:pointer;color:var(--muted);font-size:14px;margi
 .mini.msm .ic{width:13px;height:13px;color:var(--tomato);margin-top:2px}
 .mini.msm.done{font-weight:400;color:var(--faint);text-decoration:line-through}
 
+/* ---------- 1.4: month ---------- */
+.month-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,1fr);gap:36px;margin-bottom:26px;align-items:start}
+.mfocus{display:flex;align-items:center;gap:14px;padding:4px 0 12px;border-bottom:2px solid var(--ink);margin-bottom:18px}
+.mfocus span{font-family:var(--f-display);font-size:15px;color:var(--muted);white-space:nowrap}
+.mfocus input{flex:1;border:0;background:transparent;font-size:19px;padding:4px 0;border-radius:0}
+.glance{background:var(--surface);border-radius:var(--r-lg);padding:16px 18px}
+.glance h2{font-size:16px;margin-bottom:12px}
+.glance h3{font-size:14px;margin:16px 0 6px}
+.glance-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.glance-stats b{display:block;font-family:var(--f-display);font-size:24px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.glance-stats span{font-size:12.5px;color:var(--muted)}
+.glance .rv-list{font-size:13.5px;gap:5px}
+.glance .rv-list i{font-style:normal;color:var(--muted)}
+.glance .rv-list a{text-decoration:none}
+.glance .rv-list a:hover{text-decoration:underline}
+.glance .rv-list .soon i,.glance .rv-list .over i{color:var(--tomato);font-weight:600}
+.cal{display:grid;grid-template-columns:38px repeat(7,minmax(0,1fr));gap:4px}
+.cal-h{font-size:12px;color:var(--muted);padding:0 6px 2px}
+.mc-wk{border:0;background:none;color:var(--faint);font-size:11.5px;cursor:pointer;padding:9px 0 0;align-self:start;font-family:var(--f-display)}
+.mc-wk:hover{color:var(--ink)}
+.mc{background:var(--surface);border-radius:var(--r-md);padding:6px;min-height:112px;display:flex;flex-direction:column;gap:4px;border:1.5px solid transparent;min-width:0}
+.mc.we{background:color-mix(in srgb,var(--surface) 65%,var(--paper))}
+.mc.out{background:transparent;border:1.5px dashed var(--line)}
+.mc.out .mc-num{color:var(--faint)}
+.mc.today{border-color:var(--tomato)}
+.mc.drop-over{border-color:var(--focus-ring);background:color-mix(in srgb,var(--focus-ring) 6%,var(--surface))}
+.mc-top{display:flex;align-items:center;gap:6px;min-height:24px}
+.mc-num{border:0;background:none;padding:0 2px;font-family:var(--f-display);font-size:17px;font-weight:600;cursor:pointer;color:var(--ink)}
+.mc-num:hover,.mc.today .mc-num{color:var(--tomato)}
+.mc-hrs{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mc-add{margin-left:auto;width:24px;height:24px;opacity:0}
+.mc:hover .mc-add,.mc-add:focus-visible{opacity:1}
+@media (hover:none){.mc-add{opacity:.7}}
+.mc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;min-width:0}
+.mc-t{font-size:12px;line-height:1.3;padding:2px 5px;border-radius:4px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);cursor:grab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-t span{cursor:pointer}
+.mc-t.done{opacity:.55;text-decoration:line-through}
+.mc-t.star{font-weight:650}
+.mc-t.dragging{opacity:.4}
+.mc-flag{font-size:11.5px;font-weight:600;color:var(--tomato);display:flex;gap:4px;align-items:center;cursor:pointer;white-space:nowrap;overflow:hidden}
+.mc-flag span{overflow:hidden;text-overflow:ellipsis}
+.mc-flag .ic{width:12px;height:12px;flex:none}
+.mc-flag.done{color:var(--faint);text-decoration:line-through}
+.mc-more button{border:0;background:none;padding:0 5px;color:var(--muted);cursor:pointer;font-size:11.5px}
+.mc-more button:hover{color:var(--ink)}
+.month-tray{margin:0 0 14px;padding:8px 10px}
+.tray-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tray-label{font-family:var(--f-display);color:var(--muted);font-size:14px;margin-right:4px}
+.month-tray .mini{background:var(--surface);border-radius:6px;max-width:300px;padding:4px 9px 4px 7px}
+.month-tray .mini span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tray-add input{border-style:dashed;background:transparent;padding:4px 8px;font-size:13px;width:220px}
+.lookback{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.week-goals-line.in-week{margin:-4px 0 16px}
+@media (max-width:900px){.month-top{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  .mc-wk,.cal-h.wk{display:none}
+  .mc{min-height:64px;padding:4px}
+  .mc-num{font-size:14px}
+  .mc-hrs,.mc-add{display:none}
+  .mc-list{flex-direction:row;flex-wrap:wrap;gap:3px}
+  .mc-t{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:var(--c)}
+  .mc-t span,.mc-flag span{display:none}
+  .mc-more button{padding:0;font-size:10.5px}
+  .nav-btn{font-size:10.5px}
+  .nav-btn .ic{width:20px;height:20px}
+}
+
 /* ---------- 1.3: install + sync ---------- */
 .settings a{color:var(--focus-ring)}
 .steps-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
@@ -532,9 +600,10 @@ const ICON={
   list:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/>',
   sheet:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 19h4"/>',
   projects:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
-  flag:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>'
+  flag:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+  month:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 13.5h9M7.5 16.5h9M10.5 10v8M13.5 10v8" stroke-width="1.2"/>'
 };
-const VERSION='1.3.1';
+const VERSION='1.4';
 const ic=(n)=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 
 /* ---------- utilities ---------- */
@@ -574,7 +643,7 @@ const DEFAULT_CATS=[
 const PALETTE=['#4C6EF5','#1C9DB5','#9B5BD1','#C98A1E','#D0567A','#6B7A90','#2F9E44','#E8590C'];
 function fresh(){
   return {v:1,settings:structuredClone(DEF_SETTINGS),categories:structuredClone(DEFAULT_CATS),
-    tasks:[],recurring:[],blocks:[],entries:[],sessions:[],days:{},reviews:{},weekGoals:{},projects:[],
+    tasks:[],recurring:[],blocks:[],entries:[],sessions:[],days:{},reviews:{},weekGoals:{},projects:[],months:{},
     habits:[{id:uid(),name:'Plan tomorrow',log:{}},{id:uid(),name:'Exercise',log:{}},{id:uid(),name:'Read 20 minutes',log:{}}],
     tracker:null,trDraft:{cat:'thesis',note:''},
     pomo:{mode:'focus',running:false,endsAt:0,remaining:null,cycle:0,taskId:null}};
@@ -664,7 +733,7 @@ function parseQuick(str,base){
 }
 
 /* ---------- UI state ---------- */
-const VIEWS=[['today','Today'],['week','Week'],['projects','Projects'],['hours','Hours'],['habits','Habits'],['stats','Stats'],['settings','Settings']];
+const VIEWS=[['today','Today'],['week','Week'],['month','Month'],['projects','Projects'],['hours','Hours'],['habits','Habits'],['stats','Stats'],['settings','Settings']];
 const UI={view:(location.hash.slice(1)||'today'),date:todayKey(),statsRange:7,rollDismissed:null,lastToday:todayKey(),reviewWs:null,reviewDismissed:null,expanded:new Set(),project:null};
 if(!VIEWS.some(v=>v[0]===UI.view)&&UI.view!=='review') UI.view=UI.view==='project'?'projects':'today';
 
@@ -679,7 +748,7 @@ function render(auto=false){
     drafts=$$('form[data-submit] input[name]:not([type=date]):not([type=time]):not([type=checkbox])',main).filter(i=>i.value&&!i.dataset.input).map(i=>{const f=i.form;return {sel:`form[data-submit="${f.dataset.submit}"]${f.dataset.date!==undefined?`[data-date="${f.dataset.date}"]`:''} [name="${i.name}"]`,v:i.value}});
     if(a&&!keep&&a.form&&a.name&&main.contains(a)) keep={sel:`form[data-submit="${a.form.dataset.submit}"]${a.form.dataset.date!==undefined?`[data-date="${a.form.dataset.date}"]`:''} [name="${a.name}"]`,s:a.selectionStart,e:a.selectionEnd};
   }
-  const fn={today:renderToday,week:renderWeek,hours:renderHours,habits:renderHabits,stats:renderStats,settings:renderSettings,review:renderReview,projects:renderProjects,project:renderProject}[UI.view];
+  const fn={today:renderToday,week:renderWeek,hours:renderHours,habits:renderHabits,stats:renderStats,settings:renderSettings,review:renderReview,projects:renderProjects,project:renderProject,month:renderMonth}[UI.view];
   main.innerHTML=fn();
   renderSide(); updateSaveStatus();
   for(const d of drafts){const n=main.querySelector(d.sel);if(n) n.value=d.v}
@@ -738,6 +807,7 @@ function renderToday(){
   <label class="intention"><span>Main focus</span><input data-input="intention" value="${esc(day.intention)}" placeholder="The one thing that would make ${forWord} count" autocomplete="off"></label>
   ${weekGoalsLine(weekStart(k))}
   ${k===tk?deadlinesLine():''}
+  ${monthBanner(k)}
   ${k===tk&&reviewDue()?`<div class="banner"><span>Your weekly review for week ${isoWeek(reviewTarget())} is ready. It takes about ten minutes.</span><button class="btn" data-act="open-review">Start review</button><button class="btn ghost" data-act="review-dismiss">Not now</button></div>`:''}
   ${overdue.length?`<div class="banner"><span>${plural(overdue.length,'unfinished task')} from earlier days.</span><button class="btn" data-act="roll-all">Move to today</button><button class="btn ghost" data-act="roll-dismiss">Not now</button></div>`:''}
   <div class="today-grid">
@@ -818,6 +888,7 @@ function renderWeek(){
     <div class="head-nav">${dayNav(UI.date,'This week').replace(/^<div class="head-nav">|<\/div>$/g,'')}<button class="btn sm" data-act="open-review" data-ws="${ws}" style="margin-left:8px">Weekly review</button></div>
   </header>
   <div class="week-stats"><span><b>${wkTasks.filter(t=>t.done).length}/${wkTasks.length}</b>tasks done</span><span><b>${fmtHrs(tracked)}</b>tracked</span><span><b>${sess}</b>focus sessions</span></div>
+  ${monthGoalsLine(UI.date.slice(0,7))}
   <div class="goals"><h2>Goals for this week</h2>${goalInputs(ws)}</div>
   <div class="week-grid">${days.map(col).join('')}</div>
   <p class="hint">Drag tasks between days to plan ahead. Click a date to open that day. Quick-add codes like <code>#hiwi</code> and <code>~2</code> work here too.</p>
@@ -957,7 +1028,7 @@ function renderSettings(){
       <dl class="kbd-list">${SHORTCUTS.map(([k,d])=>`<dt><kbd>${k}</kbd></dt><dd style="margin:0">${d}</dd>`).join('')}</dl></section>
   </div>`;
 }
-const SHORTCUTS=[['N','Add a task to the day you are viewing'],['P','Start or pause the focus timer'],['T','Go to today'],['← →','Previous or next day (or week)'],['1 to 7','Switch views'],['Esc','Leave a text field or close a dialog']];
+const SHORTCUTS=[['N','Add a task to the day you are viewing'],['P','Start or pause the focus timer'],['T','Go to today'],['M','Open this month'],['← →','Previous or next day, week or month'],['1 to 8','Switch views'],['Esc','Leave a text field or close a dialog']];
 
 /* ---------- side panel ---------- */
 const RING_C=2*Math.PI*96;
@@ -1117,10 +1188,11 @@ function dropFutureInstances(rid,afterKey,exceptId){
 }
 
 /* ---------- actions ---------- */
-function shift(n){const step=UI.view==='today'?1:7;UI.date=addDays(UI.date,n*step);render()}
+function shift(n){if(UI.view==='month'){const d=parseKey(UI.date);d.setDate(1);d.setMonth(d.getMonth()+n);UI.date=dkey(d);render();window.scrollTo(0,0);return}
+  const step=UI.view==='today'?1:7;UI.date=addDays(UI.date,n*step);render()}
 const ACT={
   'go':el=>go(el.dataset.view),
-  'shift':el=>{if(UI.view!=='today'&&UI.view!=='week'&&UI.view!=='hours') UI.view='today';shift(+el.dataset.n)},
+  'shift':el=>{if(!['today','week','hours','month'].includes(UI.view)) UI.view='today';shift(+el.dataset.n)},
   'day-today':()=>{UI.date=todayKey();render()},
   'open-day':el=>{UI.date=el.dataset.date;go('today')},
   'toggle-task':el=>{const t=getTask(el.dataset.id);if(!t) return;t.done=!t.done;t.doneAt=t.done?Date.now():null;if(t.done&&S.pomo.taskId===t.id&&!S.pomo.running) S.pomo.taskId=null;save();render()},
@@ -1156,6 +1228,12 @@ const ACT={
   'goal-toggle':el=>{const g=goalsArr(el.dataset.ws)[+el.dataset.i];g.done=!g.done;save();render()},
   'open-review':el=>{UI.reviewWs=el.dataset.ws||reviewTarget();go('review')},
   'open-project':el=>{UI.project=el.dataset.id;go('project')},
+  'open-month':el=>{UI.date=el.dataset.date||todayKey();go('month');if(el.dataset.scroll) setTimeout(()=>$('.lookback')?.scrollIntoView({behavior:'smooth'}),50)},
+  'open-week':el=>{UI.date=el.dataset.date;go('week')},
+  'month-add':el=>monthAddDialog(el.dataset.date),
+  'month-this':()=>{UI.date=todayKey();render()},
+  'month-dismiss':el=>{UI.monthDismissed=el.dataset.k;render()},
+  'mgoal-toggle':el=>{const g=monthArr(el.dataset.mk).goals[+el.dataset.i];g.done=!g.done;save();render()},
   'link-load':()=>{closeDialog();const p=pendingLink;pendingLink=null;if(p) finishLink(p.h,p.obj)},
   'link-replace':()=>{closeDialog();const p=pendingLink;pendingLink=null;if(p) finishLink(p.h,null)},
   'file-load':async()=>{const o=fileHandle&&await readHandle(fileHandle);if(o&&!o.notTagwerk){fileState='ok';applyImport(o)}else toast('The backup file could not be read.')},
@@ -1209,13 +1287,16 @@ const CHANGE={
   'cat-name':el=>{const v=el.value.trim();if(v){cat(el.dataset.id).name=v;save()}render()},
   'set-num':el=>{S.settings[el.dataset.key]=+el.value;save();render()},
   'dlg-sub-check':el=>{const x=dlgSubs[+el.dataset.i];if(x) x.done=el.checked},
-  'goal-done':el=>{goalsArr(el.dataset.ws)[+el.dataset.i].done=el.checked;save();render()}
+  'goal-done':el=>{goalsArr(el.dataset.ws)[+el.dataset.i].done=el.checked;save();render()},
+  'mgoal-done':el=>{monthArr(el.dataset.mk).goals[+el.dataset.i].done=el.checked;save();render()}
 };
 document.addEventListener('change',e=>{const el=e.target.closest('[data-change]');if(el&&CHANGE[el.dataset.change]) CHANGE[el.dataset.change](el)});
 document.addEventListener('input',e=>{const el=e.target;
   if(el.dataset?.subText!==undefined){const x=dlgSubs[+el.dataset.subText];if(x) x.title=el.value;return}
   if(el.dataset?.pnotes){const pj=getProj(el.dataset.pnotes);if(pj){pj.notes=el.value;saveSoon()}return}
   if(el.dataset?.review){(S.reviews[UI.reviewWs]??={})[el.dataset.review]=el.value;saveSoon();return}
+  if(el.dataset?.mfield){monthArr(el.dataset.mk)[el.dataset.mfield]=el.value;saveSoon();return}
+  if(el.dataset?.mgoal!==undefined){monthArr(el.dataset.mk).goals[+el.dataset.mgoal].text=el.value;saveSoon();return}
   if(el.dataset?.goal!==undefined){goalsArr(el.dataset.ws)[+el.dataset.goal].text=el.value;saveSoon();return}
   const k=el.dataset?.input;if(!k) return;
   if(k==='tr-note'){S.trDraft.note=el.value;saveSoon();return}
@@ -1254,6 +1335,8 @@ const SUBMIT={
   'save-ms':(f,fd)=>{const pj=getProj(f.dataset.id);const m=pj.milestones.find(x=>x.id===f.dataset.ms);const title=String(fd.get('title')).trim();if(!m||!title) return;m.title=title;m.due=fd.get('due')||null;closeDialog();save();render()},
   'ms-add':(f,fd)=>{const pj=getProj(f.dataset.id);const title=String(fd.get('title')).trim();if(!pj||!title) return;pj.milestones.push({id:uid(),title,due:fd.get('due')||null,done:false});save();render();$('.ms-add input[name=title]')?.focus()},
   'proj-add':(f)=>{const pj=getProj(f.dataset.id);const v=f.t.value.trim();if(!pj||!v) return;const q=parseQuick(v,null);if(!q.title) return;q.project=pj.id;if(!q.cat) q.cat=pj.cat;S.tasks.push(newTask(q));save();render();$('#pj-qa')?.focus()},
+  'month-add':(f)=>{const v=f.t.value.trim();if(!v) return;const q=parseQuick(v,f.dataset.date);if(!q.title) return;S.tasks.push(newTask(q));closeDialog();save();render();if(q.date!==f.dataset.date) toast(q.date?`Added to ${fmt(q.date,{weekday:'long',day:'numeric',month:'short'})}`:'Added to Someday')},
+  'month-tray-add':(f)=>{const v=f.t.value.trim();if(!v) return;const q=parseQuick(v,null);if(!q.title) return;S.tasks.push(newTask(q));save();render();$('.month-tray form input')?.focus()},
   'add-sub':(f)=>{const t=getTask(f.dataset.id);const v=f.t.value.trim();if(!t||!v) return;t.subtasks.push({id:uid(),title:v,done:false});f.t.value='';save();render();$(`form[data-submit="add-sub"][data-id="${t.id}"] input`)?.focus()},
   'make-timesheet':()=>{const v=tsForm();if(v) printTimesheet(v)},
   'add-habit':(f,fd)=>{const n=fd.get('name').trim();if(!n) return;S.habits.push({id:uid(),name:n,log:{}});save();render()},
@@ -1411,6 +1494,7 @@ function renderReview(){
     </div></section>
     <section class="step"><div class="step-n">4</div><div>
       <h2>Plan next week</h2><p class="lead">Week ${isoWeek(nws)}: set up to three goals, then pull in anything waiting in Someday.${nextCount?` ${plural(nextCount,'task')} already planned.`:''}</p>
+      ${monthGoalsLine(nws.slice(0,7),'Goals for '+fmt(nws,{month:'long'}))}
       <div class="goals">${goalInputs(nws)}</div>
       ${upcoming(21).length?`<h3>Deadlines in the next three weeks</h3><ul class="rv-list">${upcoming(21).map(x=>`<li><b>${esc(x.title)}</b>${x.ms?` <span class="muted">(${esc(x.p.name)})</span>`:''}<small>${fmt(x.k,{weekday:'long',day:'numeric',month:'short'})}, ${dueLabel(x.k).toLowerCase()}</small></li>`).join('')}</ul>`:''}
       ${some.length?`<h3>Waiting in Someday</h3>${some.map(t=>`<div class="left-row"><div><span>${esc(t.title)}</span>${t.cat?`<div class="t-meta">${chip(t.cat)}</div>`:''}</div><div class="acts"><button class="btn sm" data-act="rv-pull" data-id="${t.id}">Add to next week</button></div></div>`).join('')}`:''}
@@ -1576,6 +1660,106 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(sync.pending) syncNow()}
   else if(!syncCfg.last||Date.now()-syncCfg.last>30000) syncNow();
 });
+
+/* ---------- 1.4: month planning ---------- */
+function monthArr(mk){const m=(S.months[mk]??={});if(!Array.isArray(m.goals)) m.goals=[];for(let i=0;i<3;i++) m.goals[i]??={text:'',done:false};return m}
+const monthName=(mk,o={month:'long',year:'numeric'})=>new Date(+mk.slice(0,4),+mk.slice(5,7)-1,1).toLocaleDateString('en-GB',o);
+const monthDays=mk=>{const n=new Date(+mk.slice(0,4),+mk.slice(5,7),0).getDate();return [...Array(n)].map((_,i)=>`${mk}-${pad(i+1)}`)};
+function monthGoalsLine(mk,label){
+  const g=(S.months[mk]?.goals||[]).map((x,i)=>({...x,i})).filter(x=>x.text&&x.text.trim()); if(!g.length) return '';
+  return `<div class="week-goals-line in-week"><span>${esc(label||'Goals for '+monthName(mk,{month:'long'}))}</span>${g.map(x=>`<button class="wgoal ${x.done?'done':''}" data-act="mgoal-toggle" data-mk="${mk}" data-i="${x.i}" aria-pressed="${!!x.done}"><span class="check">${ic('check')}</span>${esc(x.text)}</button>`).join('')}</div>`;
+}
+function monthBanner(k){
+  if(k!==todayKey()) return '';
+  const mk=k.slice(0,7), d=+k.slice(8), last=monthDays(mk).length, m=S.months[mk]||{}, name=monthName(mk,{month:'long'});
+  if(d<=3&&!m.focus&&!(m.goals||[]).some(g=>g&&g.text&&g.text.trim())&&UI.monthDismissed!==mk+'s')
+    return `<div class="banner"><span>A new month has started. Set a focus and up to three goals for ${name}.</span><button class="btn" data-act="open-month">Plan the month</button><button class="btn ghost" data-act="month-dismiss" data-k="${mk}s">Not now</button></div>`;
+  if(d>=last-2&&!m.highlights&&UI.monthDismissed!==mk+'e')
+    return `<div class="banner"><span>${name} ends ${d===last?'today':`in ${plural(last-d,'day')}`}. Take five minutes to look back on it.</span><button class="btn" data-act="open-month" data-scroll="1">Look back</button><button class="btn ghost" data-act="month-dismiss" data-k="${mk}e">Not now</button></div>`;
+  return '';
+}
+function monthAddDialog(k){
+  openDialog(`<form class="dlg-form" data-submit="month-add" data-date="${k}" autocomplete="off">
+    <h2>Add a task on ${fmt(k,{weekday:'long',day:'numeric',month:'long'})}</h2>
+    <label class="field"><span>Task</span><input name="t" required autofocus placeholder="For example: Hand in the draft +thesis !"></label>
+    <p class="hint" style="margin:0">Quick-add codes work here too: <code>#category</code>, <code>+project</code>, <code>~3</code> pomodoros, <code>!</code> for top priority.</p>
+    <div class="dlg-actions"><span class="grow"></span><button type="button" class="btn ghost" data-act="dlg-close">Cancel</button><button class="btn primary" type="submit">Add task</button></div>
+  </form>`);
+}
+function renderMonth(){
+  const tk=todayKey(), mk=UI.date.slice(0,7), days=monthDays(mk), first=days[0], last=days[days.length-1];
+  const prevMk=dkey(new Date(+mk.slice(0,4),+mk.slice(5,7)-2,1)).slice(0,7), nextMk=dkey(new Date(+mk.slice(0,4),+mk.slice(5,7),1)).slice(0,7);
+  const m=monthArr(mk), isNow=tk.startsWith(mk);
+  const gStart=weekStart(first), gEnd=addDays(weekStart(last),6), grid=[]; for(let k=gStart;k<=gEnd;k=addDays(k,1)) grid.push(k);
+  const tasks=S.tasks.filter(t=>t.date&&t.date.startsWith(mk)), done=tasks.filter(t=>t.done).length;
+  const ents=days.flatMap(entriesFor), total=sumDur(ents);
+  const prevTotal=monthDays(prevMk).reduce((a,k)=>a+sumDur(S.entries.filter(e=>e.date===k)),0);
+  const sess=S.sessions.filter(x=>x.date.startsWith(mk)).length;
+  const elapsed=days.filter(k=>k<=tk), habitPct=S.habits.length&&elapsed.length?Math.round(S.habits.reduce((a,h)=>a+elapsed.filter(k=>h.log[k]).length,0)/(S.habits.length*elapsed.length)*100):null;
+  const due=[];for(const pj of S.projects){if(pj.done) continue;if(pj.due&&pj.due.startsWith(mk)) due.push({k:pj.due,title:pj.name,p:pj,ms:null});for(const x of pj.milestones||[]) if(!x.done&&x.due&&x.due.startsWith(mk)) due.push({k:x.due,title:x.title,p:pj,ms:x})}
+  due.sort((a,b)=>a.k.localeCompare(b.k));
+  const left=isNow?dayDiff(tk,last):null;
+  const byCat={};for(const e of ents) byCat[e.cat||'']=(byCat[e.cat||'']||0)+(e.end-e.start);
+  const cids=Object.keys(byCat).sort((a,b)=>byCat[b]-byCat[a]), maxC=Math.max(1,...cids.map(c=>byCat[c]));
+  const MAX=4;
+  const cell=k=>{
+    const inM=k.startsWith(mk), dow=parseKey(k).getDay(), ts=S.tasks.filter(t=>t.date===k).sort((a,b)=>(a.done-b.done)||taskSort(a,b));
+    const fl=dueOn(k), tr=inM&&k<=tk?sumDur(entriesFor(k)):0, room=Math.max(0,MAX-fl.length), more=ts.length-room;
+    return `<div class="mc ${inM?'':'out'} ${k===tk?'today':''} ${dow%6===0?'we':''}" data-drop="day" data-date="${k}">
+      <div class="mc-top"><button class="mc-num" data-act="open-day" data-date="${k}" title="Open ${fmt(k,{weekday:'long',day:'numeric',month:'long'})}">${parseKey(k).getDate()}</button>${tr>=60000?`<span class="mc-hrs" title="Tracked that day">${fmtHrs(tr)}</span>`:''}<button class="icon-btn sm mc-add" data-act="month-add" data-date="${k}" title="Add a task" aria-label="Add a task on ${fmt(k,{day:'numeric',month:'long'})}">${ic('plus')}</button></div>
+      <ul class="mc-list">${fl.map(x=>`<li class="mc-flag ${x.done?'done':''}" data-act="open-project" data-id="${x.p.id}" title="${x.ms?'Milestone of '+esc(x.p.name):'Project deadline'}: ${esc(x.title)}">${ic('flag')}<span>${esc(x.title)}</span></li>`).join('')}${ts.slice(0,room).map(t=>`<li class="mc-t ${t.done?'done':''} ${t.star?'star':''}" draggable="true" data-task="${t.id}" style="--c:${catColor(t.cat)}" title="${esc(t.title)}"><span data-act="edit-task" data-id="${t.id}">${esc(t.title)}</span></li>`).join('')}${more>0?`<li class="mc-more"><button data-act="open-day" data-date="${k}">+${more} more</button></li>`:''}</ul>
+    </div>`;
+  };
+  const rows=[];for(let i=0;i<grid.length;i+=7) rows.push(`<button class="mc-wk" data-act="open-week" data-date="${grid[i]}" title="Open week ${isoWeek(grid[i])}">W${isoWeek(grid[i])}</button>${grid.slice(i,i+7).map(cell).join('')}`);
+  const some=S.tasks.filter(t=>!t.date&&!t.done).sort(taskSort);
+  const ph=['The most important outcome this month','Second goal','Third goal'];
+  return `
+  <header class="view-head">
+    <div><h1>${monthName(mk)}</h1><p class="sub">${isNow?(left===0?'Last day of the month':`${plural(left,'day')} left this month`):mk<tk.slice(0,7)?'Past month':'Coming up'}</p></div>
+    <div class="head-nav">
+      <button class="icon-btn" data-act="shift" data-n="-1" title="${monthName(prevMk)} (←)" aria-label="Previous month">${ic('left')}</button>
+      <button class="btn ghost sm" data-act="month-this" ${isNow?'disabled':''}>This month</button>
+      <button class="icon-btn" data-act="shift" data-n="1" title="${monthName(nextMk)} (→)" aria-label="Next month">${ic('right')}</button>
+    </div>
+  </header>
+  <div class="month-top">
+    <section>
+      <label class="mfocus"><span>Focus</span><input id="mfocus-${mk}" data-mfield="focus" data-mk="${mk}" value="${esc(m.focus)}" placeholder="What is this month about?" autocomplete="off"></label>
+      <div class="goals" style="margin-bottom:0"><h2>Goals for ${monthName(mk,{month:'long'})}</h2>
+        ${m.goals.slice(0,3).map((g,i)=>`<div class="goal ${g.done?'done':''}"><input type="checkbox" ${g.done?'checked':''} data-change="mgoal-done" data-mk="${mk}" data-i="${i}" aria-label="Month goal ${i+1} done"><input type="text" id="mgoal-${mk}-${i}" data-mgoal="${i}" data-mk="${mk}" value="${esc(g.text)}" placeholder="${ph[i]}" aria-label="Month goal ${i+1}" autocomplete="off"></div>`).join('')}
+      </div>
+    </section>
+    <aside class="glance">
+      <h2>${isNow?'This month so far':monthName(mk,{month:'long'})}</h2>
+      <div class="glance-stats">
+        <div><b>${done}/${tasks.length}</b><span>tasks done</span></div>
+        <div><b>${fmtHrs(total)}</b><span>tracked${prevTotal?`, ${fmtHrs(prevTotal)} in ${monthName(prevMk,{month:'short'})}`:''}</span></div>
+        <div><b>${sess}</b><span>focus sessions</span></div>
+        <div><b>${habitPct==null?'–':habitPct+'%'}</b><span>of habits ticked</span></div>
+      </div>
+      ${due.length?`<h3>Deadlines</h3><ul class="rv-list">${due.map(x=>`<li class="${dueClass(x.k)}"><a href="#" data-act="open-project" data-id="${x.p.id}" style="color:inherit">${esc(x.title)}</a> <i>${fmt(x.k,{day:'numeric',month:'short'})}${x.k>=tk?', '+dueLabel(x.k).toLowerCase():''}</i></li>`).join('')}</ul>`:''}
+    </aside>
+  </div>
+  <section class="someday month-tray" data-drop="day" data-date="" aria-label="Not scheduled yet">
+    <ul class="tray-row"><li class="tray-label">Not scheduled yet</li>${some.map(t=>`<li class="mini ${t.star?'star':''}" draggable="true" data-task="${t.id}" style="--c:${t.cat?catColor(t.cat):'transparent'}" title="Drag onto a day"><span data-act="edit-task" data-id="${t.id}">${esc(t.title)}</span></li>`).join('')}<li class="tray-add"><form data-submit="month-tray-add" autocomplete="off"><input name="t" placeholder="${some.length?'Add another':'Add something to plan later'}" aria-label="Add an unscheduled task"></form></li></ul>
+  </section>
+  <div class="cal" role="grid" aria-label="${monthName(mk)}">
+    <div class="cal-h wk"></div>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="cal-h">${d}</div>`).join('')}
+    ${rows.join('')}
+  </div>
+  <p class="hint">Drag tasks onto a day, or between days, to plan the month. Click a date to open that day, or a week number to open the week.</p>
+  <section class="lookback">
+    <div class="sec-head"><h2>Look back on ${monthName(mk,{month:'long'})}</h2><span class="sec-meta">${isNow?'Fill this in at the end of the month.':''}</span></div>
+    <div class="rv-grid">
+      <div><h3 style="margin:0 0 10px">Hours by category</h3>${cids.length?`<div class="cat-rows">${cids.map(c=>`<div class="cat-row"><span class="chip" style="--c:${catColor(c)}">${esc(c?catName(c):'Uncategorized')}</span><div class="bar"><i style="--c:${catColor(c)};width:${byCat[c]/maxC*100}%"></i></div><span class="hrs">${fmtHrs(byCat[c])}</span><span></span></div>`).join('')}</div>`:'<p class="muted">No time tracked this month.</p>'}</div>
+      <div class="rv-fields">
+        <label class="field"><span>Highlights of the month</span><textarea id="mhigh-${mk}" data-mfield="highlights" data-mk="${mk}" rows="3">${esc(m.highlights)}</textarea></label>
+        <label class="field"><span>What to change next month</span><textarea id="mchange-${mk}" data-mfield="change" data-mk="${mk}" rows="3">${esc(m.change)}</textarea></label>
+        <div><button class="btn" data-act="shift" data-n="1">Plan ${monthName(nextMk,{month:'long'})}</button></div>
+      </div>
+    </div>
+  </section>`;
+}
 
 /* ---------- 1.2: projects, milestones, deadlines ---------- */
 const getProj=id=>S.projects.find(x=>x.id===id);
@@ -1747,9 +1931,10 @@ document.addEventListener('keydown',e=>{
   if(k==='n'){e.preventDefault();if(UI.view!=='today') go('today');$('#qa')?.focus()}
   else if(k==='p'){e.preventDefault();pomoToggle()}
   else if(k==='t'){UI.date=todayKey();render()}
-  else if(e.key==='ArrowLeft'&&['today','week','hours'].includes(UI.view)){e.preventDefault();shift(-1)}
-  else if(e.key==='ArrowRight'&&['today','week','hours'].includes(UI.view)){e.preventDefault();shift(1)}
-  else if(/^[1-7]$/.test(k)) go(VIEWS[+k-1][0]);
+  else if(e.key==='ArrowLeft'&&['today','week','hours','month'].includes(UI.view)){e.preventDefault();shift(-1)}
+  else if(e.key==='ArrowRight'&&['today','week','hours','month'].includes(UI.view)){e.preventDefault();shift(1)}
+  else if(k==='m'){UI.date=todayKey();go('month')}
+  else if(/^[1-8]$/.test(k)) go(VIEWS[+k-1][0]);
 });
 
 /* ---------- export / import / backup file ---------- */

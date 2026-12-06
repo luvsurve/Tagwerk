@@ -14,20 +14,24 @@ The screenshots show made-up demo data.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/week.png" alt="Week view with weekly goals and tasks spread across the days"><br><b>Week</b>: weekly goals, tasks for each day, and milestones on their due date.</td>
-<td width="50%"><img src="docs/screenshots/project.png" alt="Project page with a countdown, tasks, milestones and notes"><br><b>Project</b>: countdown to the deadline, milestones, its own tasks and notes.</td>
+<td width="50%"><img src="docs/screenshots/month.png" alt="Month view: focus, goals, deadlines and a calendar with tasks on each day"><br><b>Month</b>: focus and goals for the month, deadlines, and a calendar to drag tasks around.</td>
+<td width="50%"><img src="docs/screenshots/week.png" alt="Week view with weekly goals and tasks spread across the days"><br><b>Week</b>: month and week goals, tasks for each day, and milestones on their due date.</td>
 </tr>
 <tr>
+<td><img src="docs/screenshots/project.png" alt="Project page with a countdown, tasks, milestones and notes"><br><b>Project</b>: countdown to the deadline, milestones, its own tasks and notes.</td>
 <td><img src="docs/screenshots/projects.png" alt="Projects overview sorted by deadline"><br><b>Projects</b>: every project with its countdown and progress.</td>
+</tr>
+<tr>
 <td><img src="docs/screenshots/hours.png" alt="Hours view with weekly hours per category against targets"><br><b>Hours</b>: weekly hours per category against your targets, and every entry.</td>
-</tr>
-<tr>
 <td><img src="docs/screenshots/stats.png" alt="Stats with tracked hours per day and focus sessions per day"><br><b>Stats</b>: tracked hours per day by category, and focus sessions against your daily goal.</td>
-<td><img src="docs/screenshots/review.png" alt="Weekly review in five steps"><br><b>Weekly review</b>: look back, reflect, clear what's left, plan next week.</td>
 </tr>
 <tr>
+<td><img src="docs/screenshots/review.png" alt="Weekly review in five steps"><br><b>Weekly review</b>: look back, reflect, clear what's left, plan next week.</td>
 <td><img src="docs/screenshots/timesheet.png" alt="Printable monthly timesheet in German and English"><br><b>Monthly timesheet</b>: a printable Stundenzettel with breaks, totals and signature lines.</td>
+</tr>
+<tr>
 <td><img src="docs/screenshots/dark.png" alt="Today view in dark mode"><br><b>Dark mode</b>: follows your system setting, or choose it in Settings.</td>
+<td></td>
 </tr>
 </table>
 
@@ -47,6 +51,11 @@ The screenshots show made-up demo data.
   - The play button on a block starts the focus timer (if the block is linked to a task) or the time tracker.
   - At the end of the day there's a notes and review area (energy 1–5, what went well, what to do differently).
 - **Week**: up to three goals for the week, tasks for each day, and milestones on the day they're due. Drag tasks between days, or from the Someday list onto a day.
+- **Month**: plan the month as a whole.
+  - Set a focus and up to three goals for the month. The goals also show in the Week view and the weekly review.
+  - A calendar shows each day's tasks, deadlines and tracked hours. Drag tasks between days, or from "Not scheduled yet" onto a day. Use the + on a day to add a task there.
+  - "This month so far" shows tasks done, hours tracked compared with last month, focus sessions, habits and the month's deadlines.
+  - At the end of the month, a look-back section shows hours by category and has space for highlights and what to change. Today reminds you to plan at the start of a month and to look back at the end.
 - **Projects**: things with a deadline, like a thesis submission.
   - Each project has a countdown, milestones, its own task list, progress and notes.
   - Add a task to a project from any "Add task" box with `+name`.
@@ -76,7 +85,7 @@ Example: `Draft evaluation chapter +thesis ~4 ! @mon`
 
 ## Keyboard
 
-`N` new task, `P` start/pause the timer, `T` today, `←` `→` previous/next day or week, `1`–`7` switch views.
+`N` new task, `P` start/pause the timer, `T` today, `M` this month, `←` `→` previous/next day, week or month, `1`–`8` switch views.
 
 ## Get your own copy
 
@@ -158,6 +167,12 @@ How sync behaves:
 | `docs/screenshots/` | the images in this README |
 
 ## Changelog
+
+**1.4**
+- Month view for monthly planning: focus, goals, a calendar with tasks, deadlines and tracked hours, drag-and-drop scheduling, and a look-back at the end of the month.
+- Month goals appear in the Week view and the weekly review.
+- Reminders on Today to plan a new month and to look back on the old one.
+- Month is now the third view, so Projects, Hours, Habits, Stats and Settings moved to keys `4`–`8`.
 
 **1.3.1**
 - Linking a backup file checks what's already in it, and a copy with no data never overwrites a backup file that has data.

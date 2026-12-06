@@ -1,7 +1,7 @@
 // Tagwerk service worker: keeps the app available offline.
 // Pages are served from the cache first and refreshed in the background,
 // so a new version shows up the next time the app is opened.
-const CACHE = 'tagwerk-1.3';
+const CACHE = 'tagwerk-1.4';
 const SHELL = ['./Tagwerk.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
